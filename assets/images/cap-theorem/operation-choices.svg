@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+  <title id="title">During a broken link, each checkout operation takes its own path</title>
+  <desc id="desc">The London region cannot reach Seattle. Browsing continues from a recent saved copy labeled availability checked earlier. Cart edits are saved locally and marked not yet synced. Reserving the last seat S1 pauses unless London owns S1 or can reach the authoritative record. An unknown payment shows Checking payment and keeps the same attempt ID. Receipts are recorded as owed and sent later. Illustrative choices, not a universal rule.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:29px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:20px;fill:#425570}.tag{font-size:18px;font-weight:700}.box{stroke:#cbd6e5;stroke-width:2}</style>
+  <rect width="900" height="760" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="40" y="52">London can't reach Seattle. What now?</text>
+  <text class="body" x="40" y="88">Illustrative per-operation choices for Maya's checkout.</text>
+
+  <rect class="box" x="40" y="115" width="820" height="100" rx="14" fill="#e8f5f2"/>
+  <rect x="60" y="135" width="150" height="34" rx="17" fill="#2f7d6d"/>
+  <text class="tag" x="135" text-anchor="middle" y="158" style="fill:#ffffff">CONTINUE</text>
+  <text class="label" x="230" y="160">Browse the concert</text>
+  <text class="body" x="230" y="194">Recent saved copy, labeled "availability checked earlier."</text>
+
+  <rect class="box" x="40" y="230" width="820" height="100" rx="14" fill="#e8f5f2"/>
+  <rect x="60" y="250" width="150" height="34" rx="17" fill="#2f7d6d"/>
+  <text class="tag" x="135" text-anchor="middle" y="273" style="fill:#ffffff">CONTINUE</text>
+  <text class="label" x="230" y="275">Edit the cart</text>
+  <text class="body" x="230" y="309">Saved on this device, marked "not yet synced."</text>
+
+  <rect class="box" x="40" y="345" width="820" height="130" rx="14" fill="#fff1e6" stroke-dasharray="8 6"/>
+  <rect x="60" y="365" width="150" height="34" rx="17" fill="#a4512a"/>
+  <text class="tag" x="135" text-anchor="middle" y="388" style="fill:#ffffff">PAUSE</text>
+  <text class="label" x="230" y="390">Reserve the last seat, S1</text>
+  <text class="body" x="230" y="424">Only if London owns S1 or reaches the authoritative</text>
+  <text class="body" x="230" y="454">record. Otherwise: "We can't confirm this seat right now."</text>
+
+  <rect class="box" x="40" y="490" width="820" height="100" rx="14" fill="#eef2ff"/>
+  <rect x="60" y="510" width="150" height="34" rx="17" fill="#3b5a9a"/>
+  <text class="tag" x="135" text-anchor="middle" y="533" style="fill:#ffffff">PENDING</text>
+  <text class="label" x="230" y="535">Payment with no reply</text>
+  <text class="body" x="230" y="569">"Checking payment." Same attempt ID; no "Pay again."</text>
+
+  <rect class="box" x="40" y="605" width="820" height="100" rx="14" fill="#eef2ff"/>
+  <rect x="60" y="625" width="150" height="34" rx="17" fill="#3b5a9a"/>
+  <text class="tag" x="135" text-anchor="middle" y="648" style="fill:#ffffff">LATER</text>
+  <text class="label" x="230" y="650">Send the receipt</text>
+  <text class="body" x="230" y="684">Recorded as owed for O42; sent when email works.</text>
+
+  <text class="body" x="40" y="740">Illustrative: each product's promises decide its own paths.</text>
+</svg>
