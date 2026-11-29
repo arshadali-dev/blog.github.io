@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">Polling, WebSockets, and the offline boundary</title>
+  <desc id="desc">Polling repeatedly asks the server for changes. WebSockets keep a usable two-way connection for updates and acknowledgments. When a phone is offline, delivery requires retained messages and recovery after reconnection.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#526987" stroke-width="1.7"/></marker>
+  </defs>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:19px;fill:#425570}.small{font-size:18px;fill:#425570}.flow{fill:none;stroke:#526987;stroke-width:2.5;marker-end:url(#arrow)}.card{fill:#fff;stroke:#c8d6e8;stroke-width:2}</style>
+  <rect width="900" height="650" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="45">How does Leo learn that something changed?</text>
+  <rect x="30" y="68" width="840" height="176" rx="12" fill="#eef2ff"/>
+  <text class="label" x="50" y="99">Polling: ask again at an interval</text>
+  <rect class="card" x="50" y="120" width="175" height="83" rx="10"/>
+  <text class="label" x="70" y="154">Leo's app</text>
+  <text class="small" x="70" y="182">Active screen</text>
+  <rect class="card" x="670" y="120" width="175" height="83" rx="10"/>
+  <text class="label" x="690" y="154">Server</text>
+  <text class="small" x="690" y="182">Checks changes</text>
+  <path class="flow" d="M238 142H657"/>
+  <text class="small" x="330" y="134">Any new messages?</text>
+  <path class="flow" d="M657 183H238"/>
+  <text class="small" x="333" y="176">Reply, even if none</text>
+  <text class="body" x="50" y="229">Simple for occasional changes; frequent checks add traffic.</text>
+  <rect x="30" y="260" width="840" height="176" rx="12" fill="#e8f5f2"/>
+  <text class="label" x="50" y="291">WebSocket: keep a usable two-way connection</text>
+  <rect class="card" x="50" y="312" width="175" height="83" rx="10"/>
+  <text class="label" x="70" y="346">Leo's app</text>
+  <text class="small" x="70" y="374">Active screen</text>
+  <rect class="card" x="670" y="312" width="175" height="83" rx="10"/>
+  <text class="label" x="690" y="346">Server</text>
+  <text class="small" x="690" y="374">Sends updates</text>
+  <path class="flow" d="M657 333H238"/>
+  <text class="small" x="315" y="326">New message is available</text>
+  <path class="flow" d="M238 375H657"/>
+  <text class="small" x="310" y="368">Stored-message acknowledgment</text>
+  <text class="body" x="50" y="420">Useful for frequent interaction; reconnect and recover missed work.</text>
+  <rect x="30" y="452" width="840" height="170" rx="12" fill="#fff3e7"/>
+  <text class="label" x="50" y="484">Offline: no usable live connection</text>
+  <text class="body" x="50" y="520">Neither polling nor a WebSocket can reach a disconnected phone.</text>
+  <text class="body" x="50" y="554">Retain pending messages, then authenticate and retrieve missed work</text>
+  <text class="body" x="50" y="581">when the device reconnects. A live channel is not durable storage.</text>
+  <text class="small" x="50" y="608">Mobile push can help notify or wake an app; it is not a storage receipt.</text>
+</svg>
