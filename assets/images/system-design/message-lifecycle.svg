@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760" role="img" aria-labelledby="title desc">
+  <title id="title">Message acceptance, delivery, and reconnect recovery</title>
+  <desc id="desc">A sender's encrypted message is committed before Accepted. A worker attempts delivery; an authorized recipient acknowledges local storage before Delivered. If the device is offline, retained pending ciphertext is retrieved after authentication on reconnect.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#526987" stroke-width="1.7"/></marker>
+  </defs>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:19px;fill:#425570}.small{font-size:18px;fill:#425570}.flow{fill:none;stroke:#526987;stroke-width:2.5;marker-end:url(#arrow)}.later{stroke-dasharray:7 5}.card{fill:#fff;stroke:#c8d6e8;stroke-width:2}</style>
+  <rect width="900" height="760" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="46">Three stages; three different promises</text>
+  <text class="body" x="35" y="80">Devices encrypt/decrypt content. The server handles ciphertext.</text>
+  <rect x="30" y="102" width="840" height="191" rx="12" fill="#eef2ff"/>
+  <text class="label" x="50" y="136">1. Acceptance: save before confirming to Maya</text>
+  <rect class="card" x="50" y="162" width="220" height="75" rx="10"/>
+  <text class="label" x="67" y="191">Maya's app</text>
+  <text class="small" x="67" y="219">Encrypted message + ID</text>
+  <rect class="card" x="340" y="162" width="220" height="75" rx="10"/>
+  <text class="label" x="357" y="191">Backend</text>
+  <text class="small" x="357" y="219">Check access + retries</text>
+  <rect class="card" x="630" y="162" width="220" height="75" rx="10"/>
+  <text class="label" x="647" y="191">Database</text>
+  <text class="small" x="647" y="219">Commit pending work</text>
+  <path class="flow" d="M280 186H328"/>
+  <path class="flow" d="M570 186H618"/>
+  <path class="flow" d="M630 248H340"/>
+  <path class="flow" d="M330 248H90"/>
+  <text class="small" x="420" y="274">Committed</text>
+  <text class="small" x="145" y="274">Accepted</text>
+  <rect x="30" y="311" width="840" height="191" rx="12" fill="#e8f5f2"/>
+  <text class="label" x="50" y="345">2. Delivery: wait for Leo's storage acknowledgment</text>
+  <rect class="card" x="50" y="371" width="300" height="75" rx="10"/>
+  <text class="label" x="67" y="400">Worker / gateway</text>
+  <text class="small" x="67" y="428">Attempt the live delivery</text>
+  <rect class="card" x="560" y="371" width="290" height="75" rx="10"/>
+  <text class="label" x="577" y="400">Leo's device</text>
+  <text class="small" x="577" y="428">Store message locally</text>
+  <path class="flow" d="M362 389H548"/>
+  <text class="small" x="405" y="379">Message</text>
+  <path class="flow" d="M548 437H362"/>
+  <text class="small" x="382" y="462">Storage ACK</text>
+  <text class="body" x="50" y="484">Record the acknowledgment durably; now the contract permits Delivered.</text>
+  <rect x="30" y="520" width="840" height="191" rx="12" fill="#fff3e7"/>
+  <text class="label" x="50" y="554">3. Recovery: offline is not a failed save</text>
+  <rect class="card" x="50" y="580" width="300" height="75" rx="10"/>
+  <text class="label" x="67" y="609">Retained pending work</text>
+  <text class="small" x="67" y="637">Keep authorized ciphertext</text>
+  <rect class="card" x="560" y="580" width="290" height="75" rx="10"/>
+  <text class="label" x="577" y="609">Leo reconnects</text>
+  <text class="small" x="577" y="637">Authenticate + recover</text>
+  <path class="flow later" d="M362 615H548"/>
+  <text class="small" x="397" y="598">Later replay</text>
+  <text class="body" x="50" y="693">Store, deduplicate, and acknowledge recovered messages before progress.</text>
+  <text class="small" x="35" y="743">Solid arrows: current exchanges. Dashed arrow: delivery after reconnection.</text>
+</svg>

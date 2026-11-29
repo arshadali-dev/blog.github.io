@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+  <title id="title">Which copy protects against which failure?</title>
+  <desc id="desc">A West region contains two zones. Machine A holds the data, Machine B in the same zone and Machine C in another zone hold replicas. An East region holds another copy, and a separate backup vault holds saved copies. A replica on another machine covers a machine failure, a replica in another zone covers a zone outage, a copy in another region covers regional loss, and only a backup helps after an accidental deletion because replicas copy the mistake.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:22px;font-weight:700}.name{font-size:19px;font-weight:700}.body{font-size:19px;fill:#425570}.small{font-size:17px;fill:#425570}.card{fill:#fff;stroke:#c8d6e8;stroke-width:2}.zone{fill:#fff;stroke:#8aa0bf;stroke-width:2;stroke-dasharray:7 5}</style>
+  <rect width="900" height="640" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="45">Which copy protects against which failure?</text>
+  <rect x="30" y="68" width="520" height="252" rx="12" fill="#eef2ff"/>
+  <text class="label" x="50" y="98">Region: West</text>
+  <rect class="zone" x="48" y="112" width="236" height="192" rx="10"/>
+  <text class="name" x="66" y="140">Zone 1</text>
+  <rect class="card" x="64" y="154" width="204" height="60" rx="8"/>
+  <text class="name" x="80" y="180">Machine A</text>
+  <text class="small" x="80" y="204">holds the data</text>
+  <rect class="card" x="64" y="226" width="204" height="60" rx="8"/>
+  <text class="name" x="80" y="252">Machine B</text>
+  <text class="small" x="80" y="276">replica</text>
+  <rect class="zone" x="298" y="112" width="236" height="192" rx="10"/>
+  <text class="name" x="316" y="140">Zone 2</text>
+  <rect class="card" x="314" y="154" width="204" height="60" rx="8"/>
+  <text class="name" x="330" y="180">Machine C</text>
+  <text class="small" x="330" y="204">replica</text>
+  <text class="small" x="316" y="250">Separate building,</text>
+  <text class="small" x="316" y="274">power, and network</text>
+  <rect x="570" y="68" width="300" height="122" rx="12" fill="#e8f5f2"/>
+  <text class="label" x="590" y="98">Region: East</text>
+  <rect class="card" x="588" y="114" width="264" height="60" rx="8"/>
+  <text class="name" x="604" y="140">Machine D</text>
+  <text class="small" x="604" y="164">copy in another region</text>
+  <rect x="570" y="200" width="300" height="120" rx="12" fill="#fff3e7"/>
+  <text class="label" x="590" y="230">Backup vault</text>
+  <text class="small" x="590" y="260">Separate saved copies,</text>
+  <text class="small" x="590" y="284">e.g. nightly; restored only</text>
+  <text class="small" x="590" y="308">when needed</text>
+  <text class="label" x="50" y="360">If this fails…</text>
+  <text class="label" x="300" y="360">…this protects the data</text>
+  <rect class="card" x="30" y="374" width="840" height="54" rx="8"/>
+  <text class="name" x="50" y="408">One machine</text>
+  <text class="body" x="300" y="408">A replica on another machine (B or C)</text>
+  <rect class="card" x="30" y="436" width="840" height="54" rx="8"/>
+  <text class="name" x="50" y="470">A whole zone</text>
+  <text class="body" x="300" y="470">A replica in another zone (C)</text>
+  <rect class="card" x="30" y="498" width="840" height="54" rx="8"/>
+  <text class="name" x="50" y="532">A whole region</text>
+  <text class="body" x="300" y="532">A copy in another region (D), plus a tested plan</text>
+  <rect x="30" y="560" width="840" height="54" rx="8" fill="#fff3e7" stroke="#e0b98f" stroke-width="2"/>
+  <text class="name" x="50" y="594">Accidental deletion</text>
+  <text class="body" x="300" y="594">Only a backup: replicas copy the mistake</text>
+</svg>

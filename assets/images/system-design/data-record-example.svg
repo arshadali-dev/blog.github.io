@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="550" viewBox="0 0 900 550" role="img" aria-labelledby="title desc">
+  <title id="title">A Calendar event and its invitation records</title>
+  <desc id="desc">Event E42 stores shared meeting details. Invitation records refer to E42 and store separate responses for Leo and Priya. The event ID is the event's primary key; an invitation's event ID references it.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#526987" stroke-width="1.7"/></marker>
+  </defs>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:20px;fill:#425570}.small{font-size:18px;fill:#425570}.flow{fill:none;stroke:#526987;stroke-width:2.5;marker-end:url(#arrow)}.card{fill:#fff;stroke:#c8d6e8;stroke-width:2}</style>
+  <rect width="900" height="550" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="48">One shared meeting, separate attendee responses</text>
+  <text class="body" x="35" y="82">The event ID connects records without copying all meeting details.</text>
+  <rect class="card" x="40" y="115" width="320" height="295" rx="12"/>
+  <rect x="40" y="115" width="320" height="58" rx="12" fill="#eef2ff"/>
+  <text class="label" x="60" y="152">Event</text>
+  <text class="body" x="60" y="207">Event ID: E42</text>
+  <text class="small" x="60" y="235">Primary key: identifies the event</text>
+  <text class="body" x="60" y="278">Title: Planning meeting</text>
+  <text class="body" x="60" y="318">Time: Tuesday 10:00</text>
+  <text class="body" x="60" y="358">Version: 1</text>
+  <text class="small" x="60" y="391">Shared details controlled by Maya</text>
+  <rect class="card" x="480" y="115" width="380" height="170" rx="12"/>
+  <text class="label" x="500" y="151">Invitation: Leo</text>
+  <text class="body" x="500" y="188">Event ID: E42</text>
+  <text class="body" x="500" y="224">Response: accepted</text>
+  <text class="small" x="500" y="260">Leo controls his response</text>
+  <rect class="card" x="480" y="305" width="380" height="155" rx="12"/>
+  <text class="label" x="500" y="341">Invitation: Priya</text>
+  <text class="body" x="500" y="378">Event ID: E42</text>
+  <text class="body" x="500" y="414">Response: tentative</text>
+  <text class="small" x="500" y="444">Priya controls her response</text>
+  <path class="flow" d="M470 188H374"/>
+  <path class="flow" d="M470 378H410V207H374"/>
+  <text class="small" x="375" y="130">Refer to</text>
+  <text class="small" x="375" y="154">event E42</text>
+  <text class="body" x="40" y="503">A join can combine the event with the responses for a Calendar screen.</text>
+  <text class="small" x="40" y="531">A foreign key can enforce that each invitation references an existing event.</text>
+</svg>

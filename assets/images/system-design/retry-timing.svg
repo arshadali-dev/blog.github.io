@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Why backoff and jitter matter after an outage</title>
+  <desc id="desc">Three timelines show many clients retrying after an outage. With immediate retries, tall synchronized spikes exceed the recovering service capacity every second. With exponential backoff, spikes are further apart but still synchronized and still exceed capacity. With backoff and jitter, attempts are spread into many small bars that stay below capacity.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:21px;font-weight:700}.small{font-size:17px;fill:#425570}.bar{fill:#526987}.axis{stroke:#8aa0bf;stroke-width:2}.cap{stroke:#b25d00;stroke-width:2.5;stroke-dasharray:9 6}</style>
+  <rect width="900" height="620" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="42">Why backoff and jitter matter after an outage</text>
+  <rect x="30" y="62" width="840" height="168" rx="12" fill="#eef2ff"/>
+  <text class="label" x="50" y="92">Immediate retries</text>
+  <text class="small" x="50" y="117">All clients retry together; each spike exceeds capacity (dashed line).</text>
+  <rect class="bar" x="70" y="129" width="14" height="85"/>
+  <rect class="bar" x="120" y="129" width="14" height="85"/>
+  <rect class="bar" x="170" y="129" width="14" height="85"/>
+  <rect class="bar" x="220" y="129" width="14" height="85"/>
+  <rect class="bar" x="270" y="129" width="14" height="85"/>
+  <rect class="bar" x="320" y="129" width="14" height="85"/>
+  <rect class="bar" x="370" y="129" width="14" height="85"/>
+  <rect class="bar" x="420" y="129" width="14" height="85"/>
+  <rect class="bar" x="470" y="129" width="14" height="85"/>
+  <rect class="bar" x="520" y="129" width="14" height="85"/>
+  <rect class="bar" x="570" y="129" width="14" height="85"/>
+  <rect class="bar" x="620" y="129" width="14" height="85"/>
+  <rect class="bar" x="670" y="129" width="14" height="85"/>
+  <rect class="bar" x="720" y="129" width="14" height="85"/>
+  <rect class="bar" x="770" y="129" width="14" height="85"/>
+  <rect class="bar" x="820" y="129" width="14" height="85"/>
+  <path class="cap" d="M60 179H850"/>
+  <path class="axis" d="M60 214H850"/>
+  <rect x="30" y="242" width="840" height="168" rx="12" fill="#fff3e7"/>
+  <text class="label" x="50" y="272">Exponential backoff</text>
+  <text class="small" x="50" y="297">Each client waits 1, 2, 4, then 8 seconds, but all still retry together.</text>
+  <rect class="bar" x="70" y="309" width="14" height="85"/>
+  <rect class="bar" x="120" y="309" width="14" height="85"/>
+  <rect class="bar" x="220" y="309" width="14" height="85"/>
+  <rect class="bar" x="420" y="309" width="14" height="85"/>
+  <rect class="bar" x="820" y="309" width="14" height="85"/>
+  <path class="cap" d="M60 359H850"/>
+  <path class="axis" d="M60 394H850"/>
+  <rect x="30" y="422" width="840" height="168" rx="12" fill="#e8f5f2"/>
+  <text class="label" x="50" y="452">Backoff with jitter</text>
+  <text class="small" x="50" y="477">Random variation spreads attempts below capacity, so recovery can succeed.</text>
+  <rect class="bar" x="70" y="552" width="14" height="22"/>
+  <rect class="bar" x="90" y="558" width="14" height="16"/>
+  <rect class="bar" x="110" y="550" width="14" height="24"/>
+  <rect class="bar" x="130" y="561" width="14" height="13"/>
+  <rect class="bar" x="150" y="560" width="14" height="14"/>
+  <rect class="bar" x="170" y="559" width="14" height="15"/>
+  <rect class="bar" x="190" y="551" width="14" height="23"/>
+  <rect class="bar" x="210" y="561" width="14" height="13"/>
+  <rect class="bar" x="230" y="546" width="14" height="28"/>
+  <rect class="bar" x="250" y="556" width="14" height="18"/>
+  <rect class="bar" x="270" y="561" width="14" height="13"/>
+  <rect class="bar" x="290" y="560" width="14" height="14"/>
+  <rect class="bar" x="310" y="549" width="14" height="25"/>
+  <rect class="bar" x="330" y="549" width="14" height="25"/>
+  <rect class="bar" x="350" y="560" width="14" height="14"/>
+  <rect class="bar" x="370" y="555" width="14" height="19"/>
+  <rect class="bar" x="390" y="560" width="14" height="14"/>
+  <rect class="bar" x="410" y="549" width="14" height="25"/>
+  <rect class="bar" x="430" y="561" width="14" height="13"/>
+  <rect class="bar" x="450" y="559" width="14" height="15"/>
+  <rect class="bar" x="470" y="555" width="14" height="19"/>
+  <rect class="bar" x="490" y="561" width="14" height="13"/>
+  <rect class="bar" x="510" y="550" width="14" height="24"/>
+  <rect class="bar" x="530" y="561" width="14" height="13"/>
+  <rect class="bar" x="550" y="555" width="14" height="19"/>
+  <rect class="bar" x="570" y="561" width="14" height="13"/>
+  <rect class="bar" x="590" y="558" width="14" height="16"/>
+  <rect class="bar" x="610" y="553" width="14" height="21"/>
+  <rect class="bar" x="630" y="549" width="14" height="25"/>
+  <rect class="bar" x="650" y="558" width="14" height="16"/>
+  <rect class="bar" x="670" y="559" width="14" height="15"/>
+  <rect class="bar" x="690" y="553" width="14" height="21"/>
+  <rect class="bar" x="710" y="557" width="14" height="17"/>
+  <rect class="bar" x="730" y="559" width="14" height="15"/>
+  <rect class="bar" x="750" y="556" width="14" height="18"/>
+  <rect class="bar" x="770" y="551" width="14" height="23"/>
+  <rect class="bar" x="790" y="559" width="14" height="15"/>
+  <rect class="bar" x="810" y="560" width="14" height="14"/>
+  <rect class="bar" x="830" y="561" width="14" height="13"/>
+  <path class="cap" d="M60 539H850"/>
+  <path class="axis" d="M60 574H850"/>
+  <text class="small" x="850" y="606" text-anchor="end">Time after the outage →   (bar height = retry attempts at that moment)</text>
+</svg>

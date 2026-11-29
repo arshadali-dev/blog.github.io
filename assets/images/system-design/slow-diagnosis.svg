@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">One complaint, three different causes</title>
+  <desc id="desc">The complaint that Tuesday takes forever leads to tracing one request. If the database searches too many records, try an index. If the same answer is requested again and again, consider a cache and decide how stale it may be. If the screen is fast but email is slow because invitations wait in a queue, add workers or fix the provider.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#526987" stroke-width="1.7"/></marker>
+  </defs>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:21px;font-weight:700}.body{font-size:18px;fill:#425570}.fix{font-size:19px;font-weight:700;fill:#0f5c52}.flow{fill:none;stroke:#526987;stroke-width:2.5;marker-end:url(#arrow)}.card{fill:#fff;stroke:#c8d6e8;stroke-width:2}</style>
+  <rect width="900" height="620" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="35" y="45">“Calendar is slow”: measure before fixing</text>
+  <rect class="card" x="270" y="68" width="360" height="56" rx="10"/>
+  <text class="label" x="450" y="104" text-anchor="middle">“Tuesday takes forever”</text>
+  <path class="flow" d="M450 124V156"/>
+  <rect class="card" x="170" y="160" width="560" height="56" rx="10"/>
+  <text class="label" x="450" y="196" text-anchor="middle">Trace one request: where does time go?</text>
+  <path class="flow" d="M330 216L170 256"/>
+  <path class="flow" d="M450 216V256"/>
+  <path class="flow" d="M570 216L730 256"/>
+  <rect x="30" y="260" width="270" height="330" rx="12" fill="#eef2ff"/>
+  <text class="label" x="48" y="294">Database searches</text>
+  <text class="label" x="48" y="320">too many records</text>
+  <text class="body" x="48" y="362">Finding E42 scans</text>
+  <text class="body" x="48" y="386">thousands of meetings</text>
+  <text class="body" x="48" y="410">that aren't relevant.</text>
+  <text class="fix" x="48" y="470">Try: an index</text>
+  <text class="body" x="48" y="500">Like the index at the</text>
+  <text class="body" x="48" y="524">back of a textbook</text>
+  <rect x="315" y="260" width="270" height="330" rx="12" fill="#e8f5f2"/>
+  <text class="label" x="333" y="294">Same answer, asked</text>
+  <text class="label" x="333" y="320">again and again</text>
+  <text class="body" x="333" y="362">Hundreds of people</text>
+  <text class="body" x="333" y="386">open one shared</text>
+  <text class="body" x="333" y="410">calendar at once.</text>
+  <text class="fix" x="333" y="470">Consider: a cache</text>
+  <text class="body" x="333" y="500">Ask how stale it may be;</text>
+  <text class="body" x="333" y="524">never for permissions</text>
+  <rect x="600" y="260" width="270" height="330" rx="12" fill="#fff3e7"/>
+  <text class="label" x="618" y="294">Screen is fast;</text>
+  <text class="label" x="618" y="320">email is slow</text>
+  <text class="body" x="618" y="362">Invitations wait</text>
+  <text class="body" x="618" y="386">minutes in a queue</text>
+  <text class="body" x="618" y="410">before being sent.</text>
+  <text class="fix" x="618" y="470">Try: more workers,</text>
+  <text class="fix" x="618" y="496">or fix the provider</text>
+  <text class="body" x="618" y="530">An index or cache</text>
+  <text class="body" x="618" y="554">won't help here</text>
+</svg>
