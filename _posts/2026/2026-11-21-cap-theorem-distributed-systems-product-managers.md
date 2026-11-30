@@ -13,6 +13,7 @@ categories:
 tags:
   - product-management
   - software-architecture
+  - product-strategy  
 feature-img: assets/images/cap-theorem-for-product-managers-v2.png
 feature-title: ""
 ---

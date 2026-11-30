@@ -86,7 +86,11 @@
       return;
     }
     try {
-      const results = lunrIndex.search(searchTerm + '*');
+      const exactResults = lunrIndex.search(searchTerm);
+      const exactRefs = new Set(exactResults.map(result => result.ref));
+      const results = exactResults.concat(
+        lunrIndex.search(searchTerm + '*').filter(result => !exactRefs.has(result.ref))
+      );
       if (results.length === 0) {
         setSearchResultsHtml('');
         showNoResultsMessage();

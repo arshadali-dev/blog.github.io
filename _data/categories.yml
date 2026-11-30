@@ -1,10 +1,9 @@
-- key: Data-Engineering
-  name: Data-Engineering
-- key: Data-Science
-  name: Data-Science
-- key: Data Warehouse
-  name: Data Warehouse
+- key: Microsoft-Fabric
+  name: Microsoft Fabric
+  legacy_fragments:
+    - Data-Engineering
+    - Data Engineering
 - key: Product-Management
   name: Product Management
-- key: Artificial Intelligence (AI) and Agentic AI
-  name: Artificial Intelligence (AI) and Agentic AI
+- key: General-OSS-Fundamentals
+  name: "General, OSS & Fundamentals"

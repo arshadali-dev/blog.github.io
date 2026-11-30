@@ -2,12 +2,13 @@
 layout: post
 title: "Building a Medallion Architecture in Microsoft Fabric"
 date: 2026-11-22
+feed_id: /data-engineering/2026/11/22/medallion-architecture-fabric-lakehouse
 published: true
 description: "Choose separate Fabric lakehouses or Bronze, Silver, and Gold schemas, then use materialized lake views to simplify transformations, refresh, and operations."
 excerpt: "Choose separate Fabric lakehouses or Bronze, Silver, and Gold schemas, then use materialized lake views to simplify transformations, refresh, and operations."
 author: Arshad Ali
 categories:
-  - Data-Engineering
+  - Microsoft-Fabric
 tags:
   - microsoft-fabric
   - data-engineering

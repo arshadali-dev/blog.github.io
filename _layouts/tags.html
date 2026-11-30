@@ -2,38 +2,19 @@
 layout: page
 ---
 
-{% assign defined_tags = "fabric-runtime,data-engineering,data-science,data-warehouse,azure-synapse,apache-spark,delta-lake,performance,security" | split: "," %}
-
-{% capture site_tags %}{% for tag in site.tags %}{{ tag | first }}{% unless forloop.last %},{% endunless %}{% endfor %}{% endcapture %}
-{% assign existing_tags = site_tags | split:',' %}
-
-{% assign all_tags = defined_tags %}
-{% for etag in existing_tags %}
-  {% assign etag_stripped = etag | strip %}
-  {% unless all_tags contains etag_stripped %}
-    {% assign all_tags = all_tags | push: etag_stripped %}
-  {% endunless %}
-{% endfor %}
-{% assign tag_words = all_tags %}
+{% assign tag_groups = site.tags | sort %}
 
 <div class="tags-page">
   <div class="tags-nav">
-    {% for this_word in tag_words %}
-      {% assign this_word_stripped = this_word | strip %}
-      {% if this_word_stripped != "" %}
-        <a class="tag-chip" href="#{{ this_word_stripped | cgi_escape }}">#{{ this_word_stripped }}</a>
-      {% endif %}
+    {% for tag in tag_groups %}
+      <a class="tag-chip" href="#{{ tag[0] | cgi_escape }}">#{{ tag[0] | escape }}</a>
     {% endfor %}
   </div>
 
-  {% for this_word in tag_words %}
-    {% assign this_word_stripped = this_word | strip %}
-    {% if this_word_stripped != "" %}
-      <section id="{{ this_word_stripped | cgi_escape }}" class="tag-section">
-        <h2>#{{ this_word_stripped }}</h2>
-        {% assign tag_posts = site.tags[this_word_stripped] %}
-        {% if tag_posts.size > 0 %}
-          {% for post in tag_posts %}
+  {% for tag in tag_groups %}
+      <section id="{{ tag[0] | cgi_escape }}" class="tag-section">
+        <h2>#{{ tag[0] | escape }}</h2>
+          {% for post in tag[1] %}
             {% if post.title != null %}
               <div class="tag-post">
                 <div class="meta">{{ post.date | date: "%B %-d, %Y" }}</div>
@@ -41,10 +22,6 @@ layout: page
               </div>
             {% endif %}
           {% endfor %}
-        {% else %}
-          <p class="empty"><em>No posts yet.</em></p>
-        {% endif %}
       </section>
-    {% endif %}
   {% endfor %}
 </div>

@@ -24,6 +24,11 @@ decision-relevant depth for seasoned PMs. Start with foundations; define terms
 through problems, fitting use cases, and limitations, not definitions alone.
 Pair unfamiliar terms with a concrete example from the running scenario and,
 wherever helpful, a short everyday analogy; note where the analogy breaks down.
+Use descriptive H2 sections and H3 subsections: the site generates On this page
+automatically. Do not handwrite a TOC, title metadata, tag row, or sidebar code.
+Category/date/read time appear above the title. Tags appear below homepage
+titles and only at the bottom of articles.
+Do not append a generic promotional footer; retain topic-specific further reading.
 Do not save this scaffold as a finished article. -->
 
 ## The problem worth solving

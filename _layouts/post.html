@@ -1,19 +1,39 @@
 ---
 layout: default
 ---
+{% assign feature_title = page.feature-title | default: "" | strip %}
+{% capture post_metadata %}{% include post_meta.html post=page %}{% endcapture %}
+{% assign post_body = content %}
+{% if feature_title == "" %}
+  {% comment %}Preserve the authored H1 and its anchor while adding metadata.{% endcomment %}
+  {% capture post_heading_start %}{{ post_metadata }}<h1{% endcapture %}
+  {% assign post_body = content | replace_first: "<h1", post_heading_start %}
+{% endif %}
 <article {% if page.feature-img %}class="feature-image"{% endif %}>
   <header>
     {% if page.feature-img %}<img src="{{ site.baseurl }}/{{ page.feature-img }}" alt="{{ page.title }}" class="feature-img" />{% endif %}
-    {% assign feature_title = page.feature-title | default: "" | strip %}
-    {% unless feature_title == "" %}<h1 class="title">{{ page.feature-title }}</h1>{% endunless %}
+    {% unless feature_title == "" %}{{ post_metadata }}<h1 class="title">{{ page.feature-title }}</h1>{% endunless %}
     {% if page.subtitle %}<h2 class="subtitle">{{ page.subtitle }}</h2>{% endif %}
   </header>
-  <section class="post-content">{{ content }}</section>
-  {% if page.tags contains "microsoft-fabric" or page.tags contains "apache-spark" or page.tags contains "spark" %}
-  <nav class="post-content" aria-label="Related guides">
-    <p>Explore more <a href="{{ '/fabric-spark/' | relative_url }}">Microsoft Fabric and Apache Spark guides</a>.</p>
-  </nav>
-  {% endif %}
+  <div class="post-reading-layout">
+    <section class="post-content">{{ post_body }}</section>
+    {% unless page.toc == false %}
+    <aside class="post-outline" hidden>
+      <details>
+        <summary>
+          <span class="post-outline-indicator" aria-hidden="true">
+            <i class="fas fa-plus-circle post-outline-expand"></i>
+            <i class="fas fa-minus-circle post-outline-collapse"></i>
+          </span>
+          On this page
+        </summary>
+        <nav aria-label="On this page">
+          <ol></ol>
+        </nav>
+      </details>
+    </aside>
+    {% endunless %}
+  </div>
   {% include share.html %}
   {% include tags_list.html tags=page.tags tag_count=page.tags.size %}
 </article>
@@ -29,3 +49,7 @@ layout: default
 {% if site.theme_settings.post_navigation %}
   {% include post_nav.html %}
 {% endif %}
+
+{% unless page.toc == false %}
+<script src="{{ '/assets/js/post-outline.js' | relative_url }}" defer></script>
+{% endunless %}

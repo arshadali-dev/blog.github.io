@@ -3,11 +3,12 @@ layout: post
 title: "Spark SQL That Reads Like PySpark: A Pipe Syntax Tutorial"
 seo_title: "Spark SQL Pipe Syntax in Fabric Runtime 2.0 | Arshad Ali"
 date: 2026-10-19
+feed_id: /data-engineering/2026/10/19/pipe-syntax-spark-4-1-fabric-runtime-2-0
 description: "Learn Spark SQL pipe syntax in Fabric Runtime 2.0 with copy-paste examples, PySpark comparisons, joins, aggregation, window functions, and result checks."
 excerpt: "Learn Spark SQL pipe syntax in Fabric Runtime 2.0 with copy-paste examples, PySpark comparisons, joins, aggregation, window functions, and result checks."
 author: Arshad Ali
 categories:
-  - Data-Engineering
+  - Microsoft-Fabric
 tags:
   - microsoft-fabric
   - apache-spark

@@ -1,9 +1,9 @@
 {% if include.tag_count > 0 %}
-<div class="tags-section">
+<div class="{% if include.compact %}post-tags{% else %}tags-section{% endif %}">
   <span class="section-label">Tags:</span>
-  <div class="tags chip-list">
+  <div class="{% if include.compact %}post-tag-list{% else %}tags chip-list{% endif %}">
     {% for tag in include.tags %}
-    <a class="tag" href="{{site.baseurl}}/tags#{{ tag | cgi_escape }}">#{{tag}}</a>
+    <a class="{% if include.compact %}post-tag{% else %}tag{% endif %}" href="{{ '/tags/' | relative_url }}#{{ tag | cgi_escape }}">#{{ tag | escape }}</a>
     {% endfor %}
   </div>
 </div>

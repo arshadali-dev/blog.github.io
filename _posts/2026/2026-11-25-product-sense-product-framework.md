@@ -14,7 +14,6 @@ categories:
 tags:
   - product-management
   - product-strategy
-  - customer-discovery
 feature-img: "assets/images/product-sense-product-framework/banner-v2.png"
 feature-title: ""
 ---

@@ -11,12 +11,13 @@
   var next = pagination.querySelector('[data-page="next"]');
   var pageSize = Number(browser.dataset.pageSize);
   var homeUrl = new URL(browser.dataset.homeUrl, window.location.origin);
+  var defaultCategory = browser.dataset.defaultCategory;
   var selectedCategory;
   var selectedPage;
 
   function viewUrl(category, page) {
     var url = new URL(homeUrl);
-    if (category !== 'data-engineering') url.searchParams.set('category', category);
+    if (category !== defaultCategory) url.searchParams.set('category', category);
     if (page > 1) url.searchParams.set('page', page);
     return url;
   }
@@ -53,8 +54,9 @@
   function readUrl(initial) {
     var params = new URLSearchParams(window.location.search);
     var category = params.get('category');
+    if (category === 'data-engineering') category = 'microsoft-fabric';
     if (!panels.some(function (panel) { return panel.dataset.category === category; })) {
-      category = 'data-engineering';
+      category = defaultCategory;
     }
     var page = Number(params.get('page') || (initial ? browser.dataset.initialPage : 1));
     render(category, page, false);

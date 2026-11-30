@@ -5,11 +5,12 @@ seo_title: "Native Python UDFs in Fabric Runtime 2.0 | Arshad Ali"
 feature-img: assets/images/python-udfs-fabric-runtime-2.0.jpg
 feature-title: ""
 date: 2026-10-13
+feed_id: /data-engineering/2026/10/13/native-python-udf-fabric-runtime-2-0
 description: "Explore current Python UDF support in Fabric's Native Execution Engine: scalar versus Pandas performance, a runnable example, setup steps, and a benchmark checklist."
 excerpt: "Explore current Python UDF support in Fabric's Native Execution Engine: scalar versus Pandas performance, a runnable example, setup steps, and a benchmark checklist."
 author: Arshad Ali
 categories:
-  - Data-Engineering
+  - Microsoft-Fabric
 tags:
   - microsoft-fabric
   - fabric-runtime
