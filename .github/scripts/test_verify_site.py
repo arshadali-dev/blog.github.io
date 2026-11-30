@@ -51,7 +51,7 @@ class VerifySite(unittest.TestCase):
                  f'<meta name="twitter:image" content="{image_url}">'
                  f'<script type="application/ld+json">{json.dumps(schema)}</script>'
                  '<h1>A &amp; B</h1>'
-                 '<nav aria-label="Related guides"><a href="/fabric-spark/">More</a></nav>'
+                 '<a class="post-tag" href="/tags/#microsoft-fabric">#microsoft-fabric</a>'
                  '<img class="feature-img" src="/assets/diagram.svg">'
                  '<link rel="stylesheet" href="/assets/site.css">'
                  '<script src="/assets/site.js"></script>'
@@ -265,6 +265,29 @@ class VerifySite(unittest.TestCase):
         self.files["/fabric-spark/"] = (b"<p>Empty</p>", "text/html")
         with self.assertRaisesRegex(ValueError, "missing from the Fabric/Spark hub"):
             verify(self.read, REVISION)
+
+    def test_fabric_spark_tags_identify_hub_articles(self):
+        for class_name in ("tag", "post-tag"):
+            for href in ("/tags#microsoft-fabric", "/tags/#apache-spark", "/tags/#spark"):
+                with self.subTest(class_name=class_name, href=href):
+                    page = Page(f'<a class="{class_name}" href="{href}">Tag</a>'.encode())
+                    self.assertTrue(page.has_fabric_spark_tags)
+
+    def test_unrelated_tag_links_do_not_identify_hub_articles(self):
+        for markup in (
+            '<a class="post-tag" href="/tags/#product-management">PM</a>',
+            '<a href="/tags/#microsoft-fabric">Inline reference</a>',
+            '<a class="post-tag" href="https://external.test/tags/#spark">External</a>',
+            '<a class="post-tag" href="/other/#spark">Other page</a>',
+        ):
+            with self.subTest(markup=markup):
+                self.assertFalse(Page(markup.encode()).has_fabric_spark_tags)
+
+    def test_non_fabric_spark_article_does_not_require_hub_listing(self):
+        content, kind = self.files[ARTICLE]
+        self.files[ARTICLE] = (content.replace(b"microsoft-fabric", b"product-management"), kind)
+        self.files["/fabric-spark/"] = (b"<p>Empty</p>", "text/html")
+        self.assertEqual(verify(self.read, REVISION), (ARTICLE, 3))
 
     def test_sitemap_rejects_noncanonical_urls(self):
         for url in (ORIGIN + "article.html", "https://external.test/article", ORIGIN + "article?q=1"):

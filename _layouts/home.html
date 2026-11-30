@@ -9,24 +9,30 @@ layout: default
   </div>
   {% endif %}
 
-  {% assign home_categories = "Data-Engineering|Product-Management" | split: "|" %}
   <div class="home-category-browser" data-home-url="{{ '/' | relative_url }}"
+       data-default-category="{{ site.data.categories.first.key | slugify }}"
        data-page-size="{{ site.paginate | default: 10 }}" data-initial-page="{{ paginator.page | default: 1 }}">
   <nav class="home-category-tabs" aria-label="Article categories">
-    <a id="tab-data-engineering" href="#home-data-engineering" data-category="data-engineering">Data Engineering</a>
-    <a id="tab-product-management" href="#home-product-management" data-category="product-management">Product Management</a>
+    {% for category in site.data.categories %}
+    {% assign category_slug = category.key | slugify %}
+    <a id="tab-{{ category_slug }}" href="#home-{{ category_slug }}" data-category="{{ category_slug }}">{{ category.name | escape }}</a>
+    {% endfor %}
   </nav>
   <p class="home-category-status" aria-live="polite" hidden></p>
-  {% for category_key in home_categories %}
-  {% assign category_slug = category_key | downcase %}
-  {% assign category_name = category_key | replace: "-", " " %}
+  {% for category in site.data.categories %}
+  {% assign category_key = category.key %}
+  {% assign category_slug = category_key | slugify %}
+  {% assign category_name = category.name %}
   {% assign category_posts = site.categories[category_key] | sort: "date" | reverse %}
   {% assign featured_posts = category_posts | where: "home_category_featured", category_key %}
   {% assign remaining_posts = category_posts | where_exp: "post", "post.home_category_featured != category_key" %}
   {% assign ordered_posts = featured_posts | concat: remaining_posts %}
   <section id="home-{{ category_slug }}" class="home-category-panel"
-           data-category="{{ category_slug }}" data-category-name="{{ category_name }}"
+           data-category="{{ category_slug }}" data-category-name="{{ category_name | escape }}"
            aria-labelledby="tab-{{ category_slug }}">
+  {% if category.legacy_fragments %}
+  <span id="home-{{ category.legacy_fragments.first | slugify }}" aria-hidden="true"></span>
+  {% endif %}
   <div class="posts">
     {% for post in ordered_posts %}
     <div class="post-teaser">
@@ -36,14 +42,13 @@ layout: default
       </a>
       {% endif %}
       <header>
+        {% include post_meta.html post=post %}
         <h2 class="post-title">
           <a class="post-link" href="{{ post.url | relative_url }}">
             {{ post.title }}
           </a>
         </h2>
-        <p class="meta">
-          {{ post.date | date: "%B %-d, %Y" }}
-        </p>
+        {% include tags_list.html tags=post.tags tag_count=post.tags.size compact=true %}
       </header>
       <div class="excerpt">
         {% assign teaser = post.excerpt | strip_html | strip %}

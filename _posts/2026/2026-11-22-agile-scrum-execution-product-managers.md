@@ -12,7 +12,7 @@ categories:
   - Product-Management
 tags:
   - product-management
-  - pm-workflows
+  - product-strategy
 feature-img: "assets/images/agile-scrum-execution/banner.png"
 feature-title: ""
 ---

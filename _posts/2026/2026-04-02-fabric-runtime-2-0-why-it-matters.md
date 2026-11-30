@@ -3,12 +3,13 @@ layout: post
 title: "Fabric Runtime 2.0: Why It Matters for Spark Developers"
 seo_title: "Fabric Runtime 2.0 Preview: Spark and Delta | Arshad Ali"
 date: 2026-04-02
+feed_id: /data-engineering/2026/04/02/fabric-runtime-2-0-why-it-matters
 description: "Fabric Runtime 2.0 upgrades to Spark 4.x and Delta Lake 4.x. Here is what changed and why it matters for data engineers building on Microsoft Fabric."
 feature-img: assets/images/Runtime-02.jpg
 feature-title: ""
 author: Arshad Ali
 categories:
-  - Data-Engineering
+  - Microsoft-Fabric
 tags:
   - microsoft-fabric
   - fabric-runtime

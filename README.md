@@ -24,27 +24,56 @@ on data and analytics engineering and product management.
 
 ## Homepage category views
 
-The homepage offers Data Engineering and Product Management tabs. Data Engineering
-is selected by default; `/?category=product-management` opens a shareable PM view.
+The homepage offers Microsoft Fabric, Product Management, and General, OSS &
+Fundamentals tabs. Microsoft Fabric is selected by default;
+`/?category=product-management` opens a shareable PM view, and
+`/?category=general-oss-fundamentals` opens the General view.
 Each category retains newest-first ordering and paginates independently with up to ten
 posts per page (`&page=2` opens a second PM page when there are more than ten posts). Browser Back/Forward restores the
 view, and keyboard users can switch tabs with arrow keys, Home, and End.
 Posts appear directly below the tabs; category counts and page changes are announced
 to screen readers without a repeated visible heading or summary.
+Post titles change color without an underline on hover or keyboard focus; keyboard
+focus also shows an outline.
 
 Set `home_category_featured` to a post's category key to place it first in that
 homepage category without changing its date or other chronological listings.
 Product Sense is featured in Product Management. Unpublished posts appear only in
-the unpublished preview, not production. With JavaScript disabled, both category
+the unpublished preview, not production. With JavaScript disabled, all category
 lists remain readable, with anchor links above them; older `/blog/pageN` links
-normalize to the corresponding Data Engineering page when JavaScript is enabled.
+normalize to the corresponding Microsoft Fabric page when JavaScript is enabled.
+Old `?category=data-engineering` links also select Microsoft Fabric and normalize
+to the new default URL.
 
 ## Post organization
+
+Homepage cards and articles show linked category names, the original publication
+date (without a "Published" prefix), and estimated reading time above the title.
+All assigned tags appear as wrapping links immediately below homepage titles;
+posts without tags omit that row. Article pages show tags only at the bottom,
+not below the title.
+Reading time
+uses the article text at 200 words per minute, rounded up to at least one minute;
+it updates automatically when content changes. Metadata is rendered during the
+build, so it remains visible without JavaScript.
+
+Posts automatically show an **On this page** outline when they contain at least
+two H2/H3 headings. Existing heading anchors stay unchanged. On wide screens the
+outline sticks beside the article and highlights the current section; on smaller
+screens it is a collapsible list before the first section. A circled plus icon
+before **On this page** indicates expand; a circled minus indicates collapse,
+using the site's existing Font Awesome icons. The article text stays aligned
+with the top image, with the desktop outline in the right margin. It is omitted from
+printouts. Set `toc: false` in a post's front matter to opt out. Without JavaScript,
+the article remains readable in its original single-column layout.
 
 Previous/next links at the bottom of each article follow publication order within
 its categories, skipping unrelated posts. For articles with multiple categories,
 sharing any category qualifies. A link is omitted when no matching post exists in
 that direction; homepage featured ordering does not affect these links.
+Navigation stays in one row, with the previous post on the left and the next post
+on the right, aligned with the article's content frame at every screen size.
+Long titles wrap within their column rather than being truncated.
 
 Store posts by publication year under `_posts/<year>/`, retaining the
 `YYYY-MM-DD-slug.md` filename; for example,
@@ -158,11 +187,29 @@ Local Jekyll preview also supports these extensionless paths.
 
 Category keys, display names, and ordering are defined in
 [`_data/categories.yml`](_data/categories.yml). Use each entry's `key` in post
-front matter; for example, `Product-Management` displays as `Product Management`.
-The category page also accepts the legacy display-name spelling and combines
-both groups without duplicates. Category links use the display-name anchor;
-the key anchor remains available when it differs. Do not rename post categories
-just to change their display labels, because category keys affect article URLs.
+front matter: `Microsoft-Fabric` displays as `Microsoft Fabric`,
+`Product-Management` displays as `Product Management`, and
+`General-OSS-Fundamentals` displays as `General, OSS & Fundamentals`. These are
+the approved categories. Use lowercase topic tags such as `data-engineering` and
+`data-science` for disciplines; they are not synonyms for Microsoft Fabric.
+Search indexes category display names and matches complete words as well as prefixes.
+The introductory Welcome article belongs only to General, OSS & Fundamentals
+and pins its original permalink. The standalone About page remains at `/about/`.
+Category links use the display-name anchor; key anchors and the retired
+Data Engineering fragments remain available for old bookmarks only.
+
+The Tags page lists only tags used by published posts, alphabetically. Add or
+remove tags in post front matter; there is no separate preset tag catalog.
+
+The eight former Data Engineering articles now use `/microsoft-fabric/...`
+canonical URLs. Exact permanent (301) rules in [`_redirects`](_redirects) cover
+their old extensionless, `.html`, and trailing-slash addresses without aliasing
+every possible Data Engineering URL. Jekyll includes this file in `_site` for
+Cloudflare Pages to apply; the local Jekyll server does not process these rules.
+Deployment verification checks the rules, destinations, and live redirect status.
+Keep each migrated article's `feed_id` unchanged: RSS links use the new URL, but
+stable GUIDs prevent feed readers from treating the articles as new entries.
+Keep existing Product Management URLs and the `/fabric-spark/` topic hub.
 
 The shared SEO image hook maps each post's `feature-img` to `image` for
 `jekyll-seo-tag`, unless an explicit SEO image is provided. Author strings are
@@ -185,7 +232,9 @@ home/listing pages, where post cards use H2s. On article pages, use either a
 title still needs its own Markdown H1.
 
 The [Fabric & Spark hub](fabric-spark.html) and [LLM index](llms.txt) are
-generated from published posts during each build. The LLM index is a convenience
+generated from published posts during each build. The hub remains available
+without an automatic promotional link at the bottom of articles.
+The LLM index is a convenience
 for tools that choose to consume it, not a Google ranking factor or a guarantee
 of AI citation or model training. The custom [404 page](404.html) prevents
 Cloudflare's default homepage fallback from turning missing URLs into soft 404s.

@@ -82,6 +82,8 @@ paginate: 10
 paginate_path: "blog/page:num"
 
 # BUILD SETTINGS
+include:
+  - _redirects
 markdown: kramdown
 highlighter: rouge
 sass:

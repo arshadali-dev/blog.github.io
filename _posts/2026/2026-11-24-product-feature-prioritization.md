@@ -13,7 +13,6 @@ categories:
 tags:
   - product-management
   - product-strategy
-  - prioritization
 feature-img: "assets/images/product-feature-prioritization/banner.png"
 feature-title: ""
 ---

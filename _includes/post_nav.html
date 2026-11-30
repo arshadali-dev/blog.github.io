@@ -22,11 +22,12 @@
     {% endif %}
   {% endif %}
 {% endfor %}
-<div id="post-nav">
+{% if previous_post.url or next_post.url %}
+<nav id="post-nav" aria-label="Previous and next posts">
   {% if previous_post.url %}
   <div id="previous-post" class="post-nav-post">
       <p>{{ site.theme_settings.str_previous_post }}</p>
-      <a href="{{ previous_post.url | relative_url }}">
+      <a href="{{ previous_post.url | relative_url }}" rel="prev">
         {{ previous_post.title }}
       </a>
   </div>
@@ -34,9 +35,10 @@
   {% if next_post.url %}
   <div id="next-post" class="post-nav-post">
       <p>{{ site.theme_settings.str_next_post }}</p>
-      <a href="{{ next_post.url | relative_url }}">
+      <a href="{{ next_post.url | relative_url }}" rel="next">
         {{ next_post.title }}
       </a>
   </div>
   {% endif %}
-</div>
+</nav>
+{% endif %}

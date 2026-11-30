@@ -1,9 +1,29 @@
 #post-nav {
-  width:100%;
+  @extend %padding-regular;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  width: 100%;
   border-bottom: 1px solid $border-color;
   float: left;
-  text-align: center;
-  padding: 0.8rem 0;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+
+  .post-nav-post {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #previous-post {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  #next-post {
+    grid-column: 2;
+    text-align: right;
+  }
+
   i {
     vertical-align: middle;
   }
@@ -14,9 +34,16 @@
   }
   p {
     @extend .meta;
+    color: inherit;
     margin-bottom: 0.25rem;
   }
-  .post-nav-post + .post-nav-post {
-    margin-top: 0.65rem;
+
+  @media (max-width: 576px) {
+    gap: 1rem;
+
+    p {
+      font-size: 0.75em;
+      letter-spacing: 0.08em;
+    }
   }
 }

@@ -8,12 +8,14 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Callable
+from email.message import Message
 from html.parser import HTMLParser
+from http.client import HTTPResponse
 from pathlib import Path
 from urllib.parse import quote, unquote, urljoin, urlsplit
 from urllib.error import HTTPError
 from urllib.robotparser import RobotFileParser
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 Reader = Callable[[str], tuple[bytes, str]]
 
@@ -31,14 +33,36 @@ class Page(HTMLParser):
         self.meta: dict[str, str] = {}
         self.schemas: list[dict[str, object]] = []
         self.feature_image = ""
-        self.has_related_guides = False
+        self.has_fabric_spark_tags = False
         self.in_schema = False
         self.schema_text = ""
         self.in_title = False
+        self.category_tabs: dict[str, str] = {}
+        self.category_posts: dict[str, list[str]] = {}
+        self.active_section: str | None = None
+        self.category_chips: list[str] = []
+        self.active_category: str | None = None
+        self.in_category_chip = False
+        self.default_category = ""
         self.feed(content.decode("utf-8"))
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if category := values.get("data-default-category"):
+            self.default_category = category
+        if tag == "section" and "category-section" in (values.get("class") or "").split():
+            self.active_section = values.get("data-category")
+            if self.active_section:
+                self.category_posts[self.active_section] = []
+        if tag == "a":
+            self.active_category = values.get("data-category")
+            if self.active_category:
+                self.category_tabs[self.active_category] = ""
+            self.in_category_chip = bool(
+                {"category", "category-chip"} & set((values.get("class") or "").split())
+            )
+            if self.in_category_chip:
+                self.category_chips.append("")
         if tag == "title":
             self.in_title = True
             self.title_count += 1
@@ -47,8 +71,14 @@ class Page(HTMLParser):
             self.in_h1 = True
         if tag == "a" and (href := values.get("href")):
             self.links.append(href)
-        if tag == "nav" and values.get("aria-label") == "Related guides":
-            self.has_related_guides = True
+            if self.active_section:
+                self.category_posts[self.active_section].append(href)
+            if {"tag", "post-tag"} & set((values.get("class") or "").split()):
+                target = urlsplit(href)
+                if (not target.scheme and not target.netloc
+                        and target.path.rstrip("/") == "/tags"
+                        and unquote(target.fragment) in {"microsoft-fabric", "apache-spark", "spark"}):
+                    self.has_fabric_spark_tags = True
         if tag == "img" and (src := values.get("src")):
             self.assets.append((src, "image/"))
             if "feature-img" in (values.get("class") or "").split():
@@ -67,6 +97,11 @@ class Page(HTMLParser):
                 self.assets.append((href, "text/css"))
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "section":
+            self.active_section = None
+        if tag == "a":
+            self.active_category = None
+            self.in_category_chip = False
         if tag == "title":
             self.in_title = False
         if tag == "h1":
@@ -79,6 +114,10 @@ class Page(HTMLParser):
             self.in_schema = False
 
     def handle_data(self, data: str) -> None:
+        if self.active_category:
+            self.category_tabs[self.active_category] += data
+        if self.in_category_chip:
+            self.category_chips[-1] += data
         if self.in_title:
             self.title += data
         if self.in_h1:
@@ -207,7 +246,7 @@ def verify_discovery(read: Reader, origin: str) -> None:
                 raise ValueError(f"Article dates are missing: {url}")
             if f"]({url}):" not in llms_text:
                 raise ValueError(f"Article is missing from the generated LLM index: {url}")
-            if page.has_related_guides:
+            if page.has_fabric_spark_tags:
                 if path not in hub_links:
                     raise ValueError(f"Article is missing from the Fabric/Spark hub: {url}")
             if page.feature_image:
@@ -230,6 +269,116 @@ def verify_discovery(read: Reader, origin: str) -> None:
     missing, kind = read("/404")
     if kind != "text/html" or "noindex" not in Page(missing).meta.get("robots", ""):
         raise ValueError("The custom 404 page must be HTML with noindex")
+
+
+def migration_redirects(content: str) -> dict[str, str]:
+    rules: dict[str, str] = {}
+    for line in content.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        fields = line.split()
+        if len(fields) != 3 or fields[2] != "301":
+            raise ValueError(f"Expected an explicit permanent migration redirect: {line}")
+        source, target, _ = fields
+        canonical_source = source.removesuffix(".html").rstrip("/")
+        if (not canonical_source.startswith("/data-engineering/2026/")
+                or target != canonical_source.replace("/data-engineering/", "/microsoft-fabric/", 1)
+                or source in rules or any(char in source for char in "*:?#")):
+            raise ValueError(f"Invalid or duplicate migration redirect: {line}")
+        rules[source] = target
+    targets = set(rules.values())
+    if len(targets) != 8 or len(rules) != 24:
+        raise ValueError("Expected eight migrated articles with three legacy URL forms each")
+    for target in targets:
+        source = target.replace("/microsoft-fabric/", "/data-engineering/", 1)
+        if any(rules.get(source + suffix) != target for suffix in ("", ".html", "/")):
+            raise ValueError(f"Missing legacy URL variant for {target}")
+    return rules
+
+
+def verify_category_migration(read: Reader, origin: str, rules: dict[str, str]) -> None:
+    origin = origin.rstrip("/")
+    expected = {
+        "microsoft-fabric": "Microsoft Fabric",
+        "product-management": "Product Management",
+        "general-oss-fundamentals": "General, OSS & Fundamentals",
+    }
+    home = Page(read("/")[0])
+    categories = Page(read("/categories/")[0])
+    if home.category_tabs != expected or home.default_category != "microsoft-fabric":
+        raise ValueError("The homepage must default to Microsoft Fabric and offer the approved categories")
+    if categories.category_chips != list(expected.values()):
+        raise ValueError("The category index must offer the approved category names in order")
+    if set(categories.category_posts) != set(expected):
+        raise ValueError("The category index must contain exactly the approved sections")
+    fabric_posts = {local_path(link, origin) for link in categories.category_posts["microsoft-fabric"]}
+    locations = set(sitemap_urls(read("/sitemap.xml")[0], origin))
+    search = read("/search/")[0].decode("utf-8")
+    match = re.search(r"\bwindow\.store\s*=\s*(\{.*?\});\s*</script>", search, re.DOTALL)
+    if not match:
+        raise ValueError("The search page must include a JSON search index")
+    store = json.loads(match.group(1))
+    if not isinstance(store, dict) or any(
+        not isinstance(item, dict) or not isinstance(item.get("url"), str)
+        or not isinstance(item.get("category"), str) for item in store.values()
+    ):
+        raise ValueError("The search index must contain article objects")
+    search_posts = {item["url"]: item for item in store.values()}
+    llms = read("/llms.txt")[0].decode("utf-8")
+    feed = ET.fromstring(read("/feed.xml")[0])
+    for source, target in rules.items():
+        if origin + source in locations or source in search or source in llms:
+            raise ValueError(f"A retired URL remains in discovery indexes: {source}")
+    for target in sorted(set(rules.values())):
+        page = Page(read(target)[0])
+        if page.canonicals != [origin + target] or target not in fabric_posts:
+            raise ValueError(f"Migrated article has the wrong canonical URL or category: {target}")
+        if origin + target not in locations or target not in search or target not in llms:
+            raise ValueError(f"Migrated article is missing from discovery indexes: {target}")
+        if search_posts.get(target, {}).get("category") != "Microsoft Fabric":
+            raise ValueError(f"Migrated article has the wrong search category: {target}")
+    for item in feed.findall("./channel/item"):
+        link = item.findtext("link", "")
+        if "/data-engineering/" in link:
+            raise ValueError("RSS article links must use the new Microsoft Fabric URLs")
+        if link.removeprefix(origin) in rules.values():
+            if item.findtext("guid") != link.replace("/microsoft-fabric/", "/data-engineering/", 1):
+                raise ValueError(f"A migrated article's RSS GUID changed: {link}")
+    welcome_path = "/2026/03/26/welcome"
+    welcome = Page(read(welcome_path)[0])
+    welcome_categories = {
+        category for category, links in categories.category_posts.items()
+        if welcome_path in {local_path(link, origin) for link in links}
+    }
+    if (welcome.canonicals != [origin + welcome_path]
+            or welcome_categories != {"general-oss-fundamentals"}):
+        raise ValueError("Welcome must keep its original URL and belong only to General, OSS & Fundamentals")
+    if search_posts.get(welcome_path, {}).get("category") != expected["general-oss-fundamentals"]:
+        raise ValueError("Welcome must be indexed under General, OSS & Fundamentals in search")
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(
+        self, req: Request, fp: HTTPResponse, code: int, msg: str,
+        headers: Message, newurl: str,
+    ) -> None:
+        return None
+
+
+def verify_live_migration(origin: str, rules: dict[str, str]) -> None:
+    opener = build_opener(NoRedirect())
+    for source, target in rules.items():
+        request = Request(origin.rstrip("/") + source, headers={
+            "Cache-Control": "no-cache", "User-Agent": "BlogDeploymentCheck",
+        })
+        try:
+            with opener.open(request, timeout=20):
+                raise ValueError(f"Legacy URL did not return a permanent redirect: {source}")
+        except HTTPError as error:
+            error.close()
+            location = urljoin(request.full_url, error.headers.get("Location", ""))
+            if error.code != 301 or location != origin.rstrip("/") + target:
+                raise ValueError(f"Legacy URL must redirect directly with HTTP 301: {source}") from error
 
 
 def verify_live_routes(origin: str, article: str, revision: str) -> None:
@@ -325,8 +474,16 @@ def main() -> int:
     for attempt in range(1, args.attempts + 1):
         try:
             article, assets = verify(read, args.revision)
+            rules = migration_redirects(
+                (Path(__file__).resolve().parents[2] / "_redirects").read_text(encoding="utf-8")
+            )
+            origin = args.url or ET.fromstring(read("/feed.xml")[0]).findtext("./channel/link", "")
+            verify_category_migration(read, origin, rules)
+            if args.directory and migration_redirects(read("/_redirects")[0].decode("utf-8")) != rules:
+                raise ValueError("The built redirects do not match the source rules")
             if args.url:
                 verify_live_routes(args.url, article, args.revision)
+                verify_live_migration(args.url, rules)
         except (OSError, ValueError, ET.ParseError) as error:
             print(f"Verification failed ({attempt}/{args.attempts}): {error}", file=sys.stderr)
             if attempt == args.attempts:

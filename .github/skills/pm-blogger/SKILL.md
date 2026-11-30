@@ -249,8 +249,11 @@ questions, experiment plan, communication example, or lightweight template.
   `excerpt`, `author: Arshad Ali`, `categories`, and `tags`.
 - Use the same concise text for `description` and `excerpt`.
 - Default category key: `Product-Management`, displayed as `Product Management`
-  through `_data/categories.yml`. Preserve existing published category keys and
-  URLs on edits. Add other site categories only when relevant.
+  through `_data/categories.yml`. Approved keys are `Product-Management`,
+  `Microsoft-Fabric` (for articles about Microsoft Fabric), and
+  `General-OSS-Fundamentals` (General, OSS & Fundamentals).
+  Preserve published URLs on routine edits. A deliberate category-key
+  migration must include permanent redirects and stable RSS `feed_id` values.
   Use lowercase, hyphen-separated tags such as `product-management`,
   `customer-discovery`, `prioritization`, `product-strategy`, `pm-workflows`,
   `stakeholder-management`, `experimentation`, or `system-design`.
@@ -265,6 +268,48 @@ questions, experiment plan, communication example, or lightweight template.
   `post_url` tags. Do not force unrelated technical links.
 - Append this exact disclosure:
   `> *Note: This blog post was written with assistance from AI*`
+
+### Automatic Navigation and Title Details
+
+Follow the shared [post organization rules](../../../README.md#post-organization);
+these features belong to the site layout, not the article body.
+
+- Use descriptive H2 sections (`##`) and H3 subsections (`###`) in a meaningful
+  hierarchy. With at least two eligible H2/H3 headings, the layout builds
+  **On this page** automatically: a sticky right-margin outline with nested H3
+  links and current-section highlighting on desktop (1200 px and wider), and a
+  collapsed list before the first section on smaller screens. Circled plus/minus
+  icons indicate expand/collapse. Preserve existing heading anchors on edits.
+- Do not insert a manual table of contents, sidebar markup, icon code, or
+  per-post navigation scripts/styles. The requested planning outline is not a
+  second index to paste into the published article. Curated beginner/advanced
+  reading routes remain useful; link only the relevant stops rather than
+  duplicating the full outline. Set `toc: false` only for an explicit opt-out;
+  omit it by default. Short posts need no artificial headings to trigger a TOC.
+- The homepage and article automatically show linked category names, the
+  publication date without a "Published" prefix, and reading time above the
+  title. Tags appear below homepage titles and only at the bottom of articles.
+  Maintain accurate
+  `categories`, `date`, and `tags` front matter; do not handwrite these rows or a
+  reading-time value. The estimate uses article text at 200 words per minute,
+  rounded up to at least one minute. Empty tag rows are omitted.
+- Keep article text and Previous/Next links within the top image's content
+  frame; the desktop outline occupies the right margin, not extra text width.
+  Previous/Next stay side by side and follow publication order within shared
+  categories, independent of homepage featured ordering. Homepage title links
+  already change color without underlining on hover; retain keyboard focus
+  cues. Do not override these shared behaviors in an individual post.
+- Do not append a generic promotional or "Explore more ... guides" footer.
+  The standalone Fabric/Spark hub remains available at `/fabric-spark/`;
+  link to it only when directly relevant, not as article boilerplate.
+  Preserve topic-specific further reading and useful contextual links.
+- Preview desktop and mobile layouts: verify the outline's heading order,
+  anchors, active section, and keyboard-operable expand/collapse; metadata above
+  the title; tags below homepage titles and only at the bottom of articles;
+  no text/frame overflow; and
+  correctly aligned category-scoped Previous/Next links. Check light/dark
+  themes. Without JavaScript, the article and title details remain readable;
+  print must omit the outline.
 
 ## Formatting and Visuals
 
@@ -375,6 +420,8 @@ Before delivering, confirm:
 - No confidential information, unapproved attribution, or invented personal
   history appears in the draft.
 - Metadata, heading hierarchy, links, and referenced assets are valid.
+- The shared navigation and title-details checks above pass; no duplicate
+  author-written TOC, metadata row, or tag row is embedded in the article.
 - Each new PM draft has an existing 1318 x 367 feature banner wired through
   `feature-img`, or the user has explicitly opted out; a separate image request
   is not a prerequisite. Check both the article header and social-image metadata.

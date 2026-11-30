@@ -5,12 +5,13 @@ seo_title: "Microsoft Fabric Livy API: Run Spark | Arshad Ali"
 feature-img: assets/images/fabric-spark-livy-api.jpg
 feature-title: ""
 date: 2026-10-15
-permalink: /data-engineering/2026/10/15/fabric-spark-livy-api
+feed_id: /data-engineering/2026/10/15/fabric-spark-livy-api
+permalink: /microsoft-fabric/2026/10/15/fabric-spark-livy-api
 description: "Call Fabric Spark Livy APIs from any language that supports REST requests. Follow Python examples for authentication, OneLake access, batch jobs, and High Concurrency."
 excerpt: "Call Fabric Spark Livy APIs from any language that supports REST requests. Follow Python examples for authentication, OneLake access, batch jobs, and High Concurrency."
 author: Arshad Ali
 categories:
-  - Data-Engineering
+  - Microsoft-Fabric
 tags:
   - microsoft-fabric
   - fabric-runtime

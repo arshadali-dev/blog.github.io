@@ -1,0 +1,14 @@
+{% assign metadata_post = include.post %}
+{% assign metadata_words = metadata_post.content | markdownify | strip_html | number_of_words %}
+{% assign metadata_minutes = metadata_words | plus: 199 | divided_by: 200 | at_least: 1 %}
+<p class="post-meta">
+  <span class="post-meta-categories">
+    {% for metadata_category in metadata_post.categories %}
+      {% assign metadata_definition = site.data.categories | where: "key", metadata_category | first %}
+      {% assign metadata_category_name = metadata_definition.name | default: metadata_category %}
+      <a href="{{ '/categories/' | relative_url }}#{{ metadata_category_name | cgi_escape }}">{{ metadata_category_name | escape }}</a>{% unless forloop.last %}, {% endunless %}
+    {% endfor %}
+  </span>&nbsp;<span aria-hidden="true">&middot;</span>
+  <span class="post-meta-date"><time datetime="{{ metadata_post.date | date: "%Y-%m-%d" }}">{{ metadata_post.date | date: "%B %-d, %Y" }}</time></span>&nbsp;<span aria-hidden="true">&middot;</span>
+  <span class="post-meta-reading-time">{{ metadata_minutes }} min read</span>
+</p>

@@ -13,7 +13,6 @@ categories:
 tags:
   - product-management
   - product-strategy
-  - experimentation
 feature-img: "assets/images/product-success-metrics/banner.png"
 feature-title: ""
 ---
