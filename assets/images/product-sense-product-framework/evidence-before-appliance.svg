@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">A useful routine does not yet justify an appliance</title>
+  <desc id="desc">First compare the shared list and bin against the current routine for waste and effort. If benefit is absent or uncertain, revise or keep testing. If it helps, test the added value of a new layout against the same routine. Only added benefit, viable economics, and safety evidence support an appliance pilot.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M1 1L8 4.5L1 8" fill="none" stroke="#526987" stroke-width="1.6"/></marker></defs>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:20px;fill:#425570}.flow{fill:none;stroke:#526987;stroke-width:3;marker-end:url(#arrow)}.box{stroke:#cbd6e5;stroke-width:2}</style>
+  <rect width="900" height="600" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="40" y="50">Two questions, two investment decisions</text>
+  <text class="body" x="40" y="86">Hypothetical household: Maya and Leo share shopping.</text>
+  <rect class="box" x="40" y="115" width="820" height="110" rx="14" fill="#eef2ff"/>
+  <text class="label" x="64" y="151">1. Does the routine help?</text>
+  <text class="body" x="64" y="185">Test the list and bin against the current routine.</text>
+  <text class="body" x="64" y="212">Less avoidable waste, without excessive upkeep?</text>
+  <path class="flow" d="M250 225V270"/>
+  <path class="flow" d="M650 225V270"/>
+  <rect class="box" x="40" y="285" width="395" height="125" rx="14" fill="#fff1e6"/>
+  <text class="label" x="64" y="323">No or not yet known</text>
+  <text class="body" x="64" y="360">Revise the routine or measurement.</text>
+  <text class="body" x="64" y="390">Do not scale on hope.</text>
+  <rect class="box" x="465" y="285" width="395" height="125" rx="14" fill="#e8f5f2"/>
+  <text class="label" x="489" y="323">Yes: test additional value</text>
+  <text class="body" x="489" y="360">Compare layout with the same bin,</text>
+  <text class="body" x="489" y="390">list, food, and retrieval tasks.</text>
+  <path class="flow" d="M662 410V447"/>
+  <rect class="box" x="40" y="460" width="820" height="90" rx="14" fill="#eef2ff"/>
+  <text class="label" x="64" y="495">2. Does an appliance add enough value to justify its cost?</text>
+  <text class="body" x="64" y="531">Added benefit + viable ownership + safety evidence before a working pilot.</text>
+  <text class="body" x="40" y="581">A mockup can test retrieval; it cannot prove long-term waste reduction.</text>
+</svg>

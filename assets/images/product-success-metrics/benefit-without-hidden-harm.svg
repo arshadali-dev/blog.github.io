@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Speed and cost gains do not cancel a reliability breach</title>
+  <desc id="desc">Hypothetical engine pilot: successful-job median time improves from 100 to 75 seconds, and total customer cost per correct result improves from 10 dollars to 8.50. Correct completion drops from 99.5 to 98.8 percent, below the agreed floor. Credible evidence of that breach pauses expansion. Uncertain or invalid evidence also cannot justify expanding.</desc>
+  <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}.heading{font-size:28px;font-weight:700}.label{font-size:23px;font-weight:700}.body{font-size:20px;fill:#425570}.box{stroke:#cbd6e5;stroke-width:2}</style>
+  <rect width="900" height="600" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="40" y="50">Three measures, one rollout decision</text>
+  <text class="body" x="40" y="86">Illustrative comparable workloads; figures are not measured results.</text>
+  <rect class="box" x="40" y="115" width="820" height="90" rx="14" fill="#e8f5f2"/>
+  <text class="label" x="64" y="151">Benefit: successful-job median time</text>
+  <text class="body" x="64" y="184">100 seconds → 75 seconds. Failures still count separately.</text>
+  <rect class="box" x="40" y="225" width="820" height="90" rx="14" fill="#e8f5f2"/>
+  <text class="label" x="64" y="261">Customer cost per correct result</text>
+  <text class="body" x="64" y="294">$10 → $8.50. Include failed attempts and retries in total cost.</text>
+  <rect class="box" x="40" y="335" width="820" height="90" rx="14" fill="#fff1e6" stroke-dasharray="8 6"/>
+  <text class="label" x="64" y="371">Guardrail breached: correct completion</text>
+  <text class="body" x="64" y="404">99.5% → 98.8%. All submitted jobs remain in the denominator.</text>
+  <rect class="box" x="40" y="455" width="820" height="95" rx="14" fill="#eef2ff"/>
+  <text class="label" x="64" y="492">Pause expansion when the comparison establishes harm.</text>
+  <text class="body" x="64" y="526">If evidence is uncertain, keep the pilot limited and investigate.</text>
+  <text class="body" x="40" y="581">Validate data and comparable populations before interpreting any gain.</text>
+</svg>

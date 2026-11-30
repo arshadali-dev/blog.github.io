@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+  <title id="title">Same observed benefit, different uncertainty</title>
+  <desc id="desc">Two hypothetical independent-reader samples both show a ten-percentage-point completion gain. The approximate unadjusted 95 percent interval is minus 3.7 to plus 23.7 points with 100 readers per group, and plus 5.7 to plus 14.3 points with 1000 per group. Only the second range lies above the illustrative five-point minimum worthwhile benefit. Other guardrails still require evidence.</desc>
+  <style>
+    text{font-family:Segoe UI,Arial,sans-serif;fill:#172b4d}
+    .heading{font-size:28px;font-weight:700}
+    .label{font-size:22px;font-weight:700}
+    .body{font-size:19px;fill:#425570}
+    .guide{stroke:#526987;stroke-width:2}
+    .interval{stroke:#526987;stroke-width:5}
+  </style>
+  <rect width="900" height="480" rx="18" fill="#f7f9fd"/>
+  <text class="heading" x="40" y="48">Same observed benefit, different uncertainty</text>
+  <text class="body" x="40" y="80">Illustrative 95% intervals; independent-reader normal approximation.</text>
+  <rect x="450" y="135" width="400" height="210" fill="#e8f5f2"/>
+  <path class="guide" d="M350 125V345" stroke-dasharray="8 6"/>
+  <path class="guide" d="M450 125V345" stroke-dasharray="3 5"/>
+  <text class="body" x="310" y="116">No gain</text>
+  <text class="body" x="470" y="116">Worthwhile benefit: at least +5 points</text>
+  <text class="label" x="40" y="163">100 readers per group</text>
+  <path class="interval" d="M276 195H824M276 183V207M824 183V207"/>
+  <circle cx="550" cy="195" r="7" fill="#172b4d"/>
+  <text class="body" x="260" y="229">-3.7</text>
+  <text class="body" x="797" y="229">+23.7</text>
+  <text class="label" x="40" y="275">1,000 readers per group</text>
+  <path class="interval" d="M463 307H637M463 295V319M637 295V319"/>
+  <circle cx="550" cy="307" r="7" fill="#172b4d"/>
+  <text class="body" x="463" y="341">+5.7</text>
+  <text class="body" x="605" y="341">+14.3</text>
+  <path class="guide" d="M150 373H850M150 368V378M350 368V378M450 368V378M550 368V378M750 368V378M850 368V378"/>
+  <text class="body" x="134" y="402">-10</text>
+  <text class="body" x="344" y="402">0</text>
+  <text class="body" x="437" y="402">+5</text>
+  <text class="body" x="530" y="402">+10</text>
+  <text class="body" x="730" y="402">+20</text>
+  <text class="body" x="830" y="402">+25</text>
+  <text class="body" x="150" y="435">Completion gain in percentage points; dots show the +10-point estimate.</text>
+  <text class="body" x="40" y="465">This chart does not establish usefulness, opt-out safety, or later return.</text>
+</svg>

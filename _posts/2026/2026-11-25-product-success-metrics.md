@@ -3,6 +3,7 @@ layout: post
 title: "Beyond Active Users: Measuring Product and Feature Success"
 seo_title: "Product Success Metrics: North Star and Guardrails | Arshad Ali"
 date: 2026-11-25
+last_modified_at: 2026-11-29
 published: true
 description: "A practical PM guide to North Star, success, and counter metrics across consumer products, enterprise software, and platforms, including CSAT, PSAT, and NPS."
 excerpt: "A practical PM guide to North Star, success, and counter metrics across consumer products, enterprise software, and platforms, including CSAT, PSAT, and NPS."
@@ -12,16 +13,20 @@ categories:
 tags:
   - product-management
   - product-strategy
+  - experimentation
 feature-img: "assets/images/product-success-metrics/banner.png"
 feature-title: ""
 ---
 
 # Beyond Active Users: Measuring Product and Feature Success
 
-Suppose a new execution engine cuts median runtime from 100 seconds to 75, but a higher
-share of jobs fails. **Would you roll it out to more customers?** Runtime measures the
-benefit you intended. Adoption tells you who received the change. The failure rate is
-a **guardrail**: it tells you when the gain may come at too high a price.
+Maya opens a reading app to learn something on her commute. A new reminder makes
+her open the app more often, but she finishes fewer useful articles and disables
+notifications. **Is the reminder a success?**
+
+Counting opens says one thing; examining value and unwanted effects says another.
+We will start with this familiar example, then use the same reasoning for a
+cloud service that completes customers' data-processing jobs.
 
 My approach is to ask three questions: **Are customers receiving more value? Is that value
 creating a sustainable business? What is getting worse while we improve the headline metric?**
@@ -30,9 +35,63 @@ Consumer apps, enterprise software, and platforms need different answers. Two ac
 of a cloud service can generate radically different amounts of useful work and revenue.
 Conversely, fewer logins can mean a platform is successfully automating work.
 
-The examples are hypothetical. We'll return to the rollout decision with a scorecard.
-Choosing product metrics? Start with the model comparison in Section 3. Preparing a
-launch decision? Go to the worked scorecard in Section 9. New to metrics? Read in order.
+All examples and numerical targets are hypothetical. A **rollout** means making
+a change available to more users in stages. Later, a faster execution engine
+(software that runs a data-processing job) will test whether speed gains justify
+expanding the rollout when more jobs fail.
+
+## Start here: what a metric can and cannot tell you
+
+A **metric** is a defined measurement. “People like the app” is not a metric;
+“eligible new readers completing their first article within seven days” can be,
+once we agree who counts and what completion means.
+
+*Analogy:* a car dashboard has a speedometer, a fuel gauge, and warning lights.
+Driving faster is not a success if the engine overheats. A product dashboard
+likewise needs direction, context, and warnings, not one large number.
+
+Four distinctions make the rest of the guide easier:
+
+| Term | Reading-app example | Question to ask |
+|---|---|---|
+| Output | Ship an extra reminder | What did we deliver? |
+| Outcome | More readers finish a useful article | What changed for customers? |
+| Baseline | Before the test, 40 of 100 new readers finish | What are we comparing against? |
+| Guardrail | Notification opt-outs must not rise beyond an agreed limit | What improvement would carry too much harm? |
+{: .system-design-table }
+
+### Count, rate, denominator, and time window
+
+Suppose 40 of 100 eligible new readers finish an article in their first seven days.
+The **numerator** is the 40 who finish; the **denominator** is all 100 who qualified
+at the start. The **rate** is `40 / 100 x 100 = 40%`.
+
+If next month 60 of 200 finish, completions increase from 40 to 60, but the rate
+falls from 40% to 30%. More people finished, but a smaller share of newcomers
+did. Neither number tells us whether the reminder caused the change.
+
+If you have taught a class, think of counting students who passed. Sixty
+passes sounds better than forty until you learn that the class doubled in
+size. You would still ask whether the classes took the same test. For the
+reading app, give both groups the same seven days to finish; someone who
+joined yesterday has not had the same chance as someone who joined last week.
+
+Moving from 40% to 50% is **10 percentage points**, or a **25% relative increase**
+(`(50 - 40) / 40`). Those are different descriptions of the same change.
+
+**Eligibility** means the pre-defined population the question concerns. For this
+test, use new signed-in readers on supported app versions, with the same rules
+in both groups. Do not remove readers who encountered crashes just because their
+failure makes the number look worse. Missing telemetry is unknown, not success.
+
+**How to read:** newcomers can use the foundations and Sections 1–3, then
+[guardrails](#7-make-counter-metrics-decision-rules) and the
+[reading-app scorecard](#a-complete-reading-app-scorecard). Return for financial
+and platform detail later. Seasoned PMs can start with
+[efficiency and retention](#5-reconcile-growth-with-efficiency-and-retention),
+[experiment uncertainty](#optional-depth-how-much-evidence-is-enough),
+or the [constrained decision exercise](#optional-depth-a-decision-for-seasoned-pms).
+Use the [glossary](#glossary-for-your-first-metrics-review) when a term is unfamiliar.
 
 ## 1. Define success across five dimensions
 
@@ -51,9 +110,25 @@ not a claim that one framework captures every product.
 High engagement does not compensate for incorrect results. Revenue growth does not prove
 customers are better off. Strong satisfaction does not remove an unsustainable cost structure.
 
+*Analogy:* a restaurant is not successful just because it is busy. Diners need
+good food, a reason to return, prices that keep the business open, a safe
+kitchen, and a pleasant visit. A full dining room cannot excuse food poisoning.
+
 Start with the customer's job and the business model, not whichever events are easiest
 to count. Google's [HEART research](https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/)
 offers a complementary process for translating goals into signals and user-centered metrics.
+
+**Sustainable economics** means the business can keep providing the value without
+costs exceeding what it can fund. **Sentiment** means what customers report feeling
+about the experience, not proof of loyalty.
+
+For Maya, ask whether she learned something, whether she returns when reading
+fits her routine, whether the subscription is worth funding, whether the app
+works, and whether she finds it useful. One favorable answer does not cancel
+the other four.
+
+**Checkpoint:** define success as a customer job before listing events to count.
+An event is something recorded, such as an open or completed reading session.
 
 ## 2. Choose a North Star and give each metric a role
 
@@ -93,6 +168,22 @@ and survey evidence; watch time alone is not satisfaction.
 **A North Star is never the only metric you watch.** It aligns decisions around customer
 value; supporting measures and guardrails show whether progress is economically sustainable
 and healthy.
+
+*Analogy:* the North Star is a destination; input metrics are proposed routes;
+guardrails are the edges you must not drive over. A route is a hypothesis,
+not proof that taking it causes you to arrive.
+
+In the reading app, a candidate is **weekly readers completing at least one
+article they report as useful**. Completion alone is not learning, so sample
+usefulness carefully and report response coverage. A notification is an input;
+app opens help diagnose its effects; opt-outs and later return constrain it.
+Do not optimize away the survey's validity just to make the North Star larger.
+
+**Try it:** reminder clicks increase, but useful completed reading does not.
+Which measure moved?
+
+**Model reasoning:** an input or diagnostic improved, not the intended outcome.
+Investigate content fit and interruption, rather than announcing success.
 
 The diagram shows these relationships. Select it to open the full-size version.
 
@@ -135,6 +226,15 @@ A messaging app may need frequent return. A tax-filing product may deliver excel
 seasonally. More sessions or longer sessions can reflect habit, confusion, or unnecessary work.
 Match frequency to the customer's job.
 
+*Analogy:* visiting the dentist every day is not better dental care.
+Likewise, a tax app may be useful once a year. “Active” must match the job.
+
+**Acquisition** means bringing people to the product; **activation** is reaching
+first value; **conversion** is a defined next step, often trial-to-paid;
+**retention** is continued meaningful use; **churn** is departure under a stated
+definition. *Analogy:* entering a cafe, receiving a good first coffee, paying,
+and returning are different stages. None is established by counting doorway visits.
+
 I follow the journey from **acquisition to activation, repeat value, conversion, and referral**:
 
 - **Activation rate:** eligible new users reaching a defined first-value milestone divided
@@ -152,6 +252,20 @@ Track acquisition source, device, free versus paid users, and new versus returni
 Uninstalls, abandonment, complaints, notification opt-outs, refunds, and later retention
 help reveal whether apparent engagement gains create harm.
 
+### Read a cohort without confusing it with activity
+
+A **cohort** is a fixed starting group sharing a characteristic, such as joining
+the same week. If 100 readers join and 30 complete an article during days 7–13
+after joining, that cohort's second-week return rate is 30%, under that definition.
+Readers joining later do not enter its denominator.
+
+*Analogy:* tracking the same class of students through a course is different
+from counting everyone currently in the school. DAU/MAU describes frequency
+within a period; cohort retention tracks what happened to a starting group.
+
+**Checkpoint:** every retention chart needs a cohort definition, a meaningful
+return action, and a time window. “Thirty percent retained” alone is incomplete.
+
 ### Enterprise: measure evaluation, production, and expansion
 
 An engineer may configure a pipeline once while it runs thousands of times automatically.
@@ -165,6 +279,16 @@ Measure active and paying accounts, eligible-account workflow adoption, organiza
 penetration, renewal, and expansion. A hundred trials should not be treated as equivalent
 to a hundred production accounts, but production value does not make trials irrelevant.
 Survey users, administrators, and buyers separately: they experience different benefits and costs.
+
+**An account** here is a customer organization; a **workload** is the task or
+application using the service; **production** means real operational use rather
+than a trial. A pipeline is a sequence of processing steps, not a person using
+the interface.
+
+*Analogy:* a factory manager may configure a machine once and let it run every
+shift. Fewer visits to the control panel can mean successful automation, not churn.
+That is why counting Maya's reading sessions and counting a factory-like cloud
+workload require different units.
 
 ### Choose a scorecard for the product type and business model
 
@@ -220,6 +344,12 @@ discounts, commitments, credits, or other charges. These are not Azure prices. U
 are identical; consumption-linked revenue differs by 1,000 times. If B halves usage, active
 users can remain unchanged while economics change substantially.
 
+*Analogy:* two homes with two residents each can use very different amounts of
+electricity. The utility learns more from the meter than from the number of
+residents. The analogy has a limit: a home that leaves lights on uses more
+power without getting more value. Likewise, more compute-hours do not prove
+that a customer is getting more value. Check that the work was useful and correct.
+
 Keep four measurement levels:
 
 - **Platform:** value delivered, total consumption, paying accounts, reliability, margin,
@@ -248,6 +378,9 @@ Nine accounts spending $100 each and one spending $100,000 have a mean of **$10,
 median of **$100**. Neither describes the whole portfolio. Inspect distributions and relevant
 percentiles, such as the 75th, 90th, and 95th, alongside account segments.
 
+**Optional depth:** Sections 4–5 cover platform and financial accounting.
+For the beginner route, [continue to feature success](#6-define-feature-success-by-the-problem-solved).
+
 Do not add heterogeneous compute-hours, storage, and API calls into a meaningless "usage"
 total. Segment by service and workload unit. Likewise, rising concentration may accompany
 healthy expansion but increases dependence on a few accounts.
@@ -270,6 +403,15 @@ Distinguish:
 - **Customer efficiency:** time and customer cost per correct, successful unit of useful work.
 - **Provider efficiency:** infrastructure and support cost to serve that work.
 - **Business outcomes:** paid consumption, revenue, margin, retention, and expansion.
+
+**Revenue** is money earned under a defined accounting treatment; **margin**
+reflects how much remains after the relevant costs. **Consumption** is resource
+use, not automatically value. *Analogy:* a taxi taking a longer route charges
+more but does not give the passenger a better journey.
+
+In the job example, less billed computation for the same correct result is a
+customer benefit. It may lower immediate provider revenue. Do not assume loyalty
+or expansion will compensate; track them over an appropriate period.
 
 "Consumption revenue" needs a finance-owned definition. Metered usage, customer spend, billing,
 and recognized provider revenue are not interchangeable. Discounts, reservations, credits,
@@ -300,6 +442,16 @@ $0.5 million churn, GRR is **90%** and NRR is **110%**. New customers are exclud
 This example assumes no reactivation; declare how returns, price changes, and currency
 effects are treated. [ChartMogul's retention definitions](https://chartmogul.com/saas-metrics/nrr/)
 show why implementation details matter.
+
+**A smaller example:** start with ten accounts paying $100 monthly each.
+One leaves; one remaining account reduces to $50; others add $200 in total.
+Starting revenue is $1,000. Churn loses $100; contraction loses $50.
+GRR is `850 / 1,000 = 85%`; NRR is `1,050 / 1,000 = 105%`.
+Nine of ten logos remain: logo retention is 90%.
+
+*Analogy:* a leaking bucket can still fill if more water enters. NRR above 100%
+does not erase the leak: expansion can hide lost accounts. **Renewal** is a contract
+decision, not the same denominator as accounts remaining active.
 
 For usage-based products, also track retained production consumption at comparable seasonal
 windows, accounts still receiving value after 90 days, and expansion into new workloads.
@@ -343,6 +495,13 @@ Suppose one account runs 10 executions daily and another runs 100,000. Only the 
 account migrates. Account adoption is 50%, but execution-weighted adoption is
 `10 / 100,010 x 100`, approximately **0.01%**.
 
+*Analogy:* one small shop and one supermarket both install a new till.
+Counting stores equally answers “how many businesses adopted?”; weighting by
+transactions answers “how much work moved?” Neither should silently replace the other.
+
+**Checkpoint:** adoption answers who received or used the change. Correctness,
+time, and cost answer whether it helped.
+
 Track distinct workloads, executions, accounts, and consumption separately. A current
 consumption share can fall because the new version is more efficient, not because adoption
 fell. Use comparable baseline weights when evaluating migration coverage, while retaining
@@ -355,6 +514,10 @@ appropriate. A temporary migration spike followed by rollback is not durable suc
 
 A guardrail is useful only if someone knows when and how to act. Suppose a reading app
 tests an extra reminder. Opens rise, but so do notification opt-outs.
+
+*Analogy:* a smoke alarm protects people only when everyone knows what it means,
+who checks it, and when to leave. A notification opt-out chart nobody owns is
+a smoke alarm in an empty building.
 
 - **Threshold:** Before the test, agree how much additional opt-out risk is acceptable.
   Compare the share of eligible users who disable notifications in the reminder and control
@@ -438,6 +601,17 @@ and low-use or departed customers where relevant. Small or self-selected samples
 respondent mix can distort trends. Follow recurring themes with customer conversations
 and compare sentiment with observed retention and renewal.
 
+*Analogy:* a restaurant's feedback cards describe diners who chose to leave a
+card, not every diner. If unhappy customers leave before receiving the survey,
+the average can improve while the experience gets worse.
+
+For Maya, a thumbs-up on one article differs from satisfaction with the app
+and from recommending it to a friend. Keep the question, respondents, scale,
+window, and response rate attached to every score.
+
+**Checkpoint:** satisfaction, advocacy, and actual return are different evidence.
+Use one to investigate another, not as interchangeable proof.
+
 ## 9. Write the scorecard before launch
 
 For each initiative, record the customer problem, intended outcome, business hypothesis,
@@ -447,12 +621,171 @@ denominator, data source, eligibility, baseline, target, window, segments, and o
 For integrating the scorecard into a delivery plan with explicit ownership and safe
 release decisions, see [Agile and Scrum for Product Managers]({% post_url 2026-11-22-agile-scrum-execution-product-managers %}).
 
+### A complete reading-app scorecard
+
+Return to Maya. The team suspects new readers forget to finish an article they
+chose. An extra reminder might help, but it might also interrupt them.
+**The hypothesis is more completed reading, not more reminder clicks.**
+
+In this hypothetical plan, eligible readers are new signed-in adults on
+supported app versions who have already allowed notifications. Assign them
+randomly and equally to the **control** (the existing reminder schedule) or
+**treatment** (one extra reminder), keeping each reader in the same group.
+Respect later opt-outs immediately. The result will concern these eligible
+readers, not people who declined notifications or all existing readers.
+
+*Analogy:* try two watering schedules on comparable garden beds. Compare them
+over the same weeks, not one during rain and the other during a dry spell.
+Random assignment helps balance differences; it cannot repair a broken water meter.
+
+Use article-completion events, notification-setting changes, and assignment
+records. For this example, completion means the reader reaches the end and
+selects **Finished**; count each reader once. This is a practical signal, not
+proof they learned or found the article useful. Check that interpretation with
+the [usefulness sampling described earlier](#choose-a-customer-value-north-star).
+
+Historical rates help planning; the simultaneous control is the comparison
+for the decision. All baselines, thresholds, and counts below are synthetic.
+
+| Measure | Historical baseline | Rule agreed before the test |
+|---|---|---|
+| First-article completion: readers completing within days 0–6 / all assigned eligible readers | 40% | Seek at least a 5-percentage-point improvement over control |
+| Notification opt-outs: readers disabling notifications within days 0–6 / all assigned eligible readers | 5% | Rule out an increase greater than 2 percentage points over control |
+| Second-week reading: readers completing an article during days 7–13 / all assigned eligible readers | 30% | Rule out a decrease greater than 5 percentage points versus control |
+{: .system-design-table }
+
+“Day 0” starts at assignment. Keep non-completers in the denominator; do not
+exclude readers who crash or opt out. Report missing records separately.
+Second-week reading tracks follow-up activity in the starting cohort, not
+necessarily repeat reading by someone who completed in week one.
+
+The PM owns the decision; the analyst checks assignment, uncertainty, and
+data quality; engineering owns safe exposure and turning the extra reminder off.
+For this plan, enroll over two full calendar weeks, then wait until the last
+reader has had all 14 days. Plan sample size with the analyst before
+the test. Do not finish early because a dashboard briefly looks favorable.
+Confirmed privacy or safety failures still require immediate intervention.
+
+Suppose a bounded measurement pilot ends with only **100 readers per group**:
+
+| Measure | Control | Extra reminder |
+|---|---|---|
+| First-article completion | 40/100 = 40% | 50/100 = 50% |
+| Notification opt-outs | 5/100 = 5% | 5/100 = 5% |
+| Second-week reading | 30/100 = 30% | 30/100 = 30% |
+{: .system-design-table }
+
+The observed completion gain is 10 percentage points, above the 5-point goal.
+But **this small pilot is not enough to establish the benefit or rule out the
+specified harms**. Equal observed opt-outs do not prove equal risk.
+
+**Decision:** do not expand on these counts alone. Check measurement and
+usefulness feedback, then plan an adequately sized test if further investment
+is justified. Do not keep adding readers until the result happens to look good.
+Even a stronger completion result would not establish higher subscription
+revenue; that business hypothesis needs later evidence.
+
+Newcomers can stop here or [continue to the operating rhythm](#10-evolve-the-metrics-and-the-operating-rhythm).
+The next section explains the uncertainty; the cloud example then applies the
+same reasoning to a different product.
+
+### Optional depth: how much evidence is enough?
+
+**An observed effect** is the difference in the measured groups: here,
+`50% - 40% = +10 percentage points`. A **confidence interval** describes
+uncertainty around that estimate under a statistical model.
+With a valid 95% procedure repeated across comparable experiments, about 95%
+of the resulting intervals would cover the true effect. It does not mean a
+particular interval gives a 95% guarantee, or that measurement bias disappeared.
+
+*Analogy:* a blurry photograph may suggest that someone crossed a finish line,
+but not whether they crossed before the required time. More observations can
+sharpen the estimate; repeatedly photographing the wrong finish line cannot.
+
+For independent readers and these completion counts, a simple normal
+approximation gives the following **illustrative, unadjusted 95% intervals**.
+The second row is a separate hypothetical dataset, not permission to extend
+the first experiment after seeing its result.
+
+| Readers per group | Control / treatment completions | Observed gain | Approximate interval for the gain |
+|---|---|---|---|
+| 100 | 40 / 50 | +10 percentage points | −3.7 to +23.7 percentage points |
+| 1,000 | 400 / 500 | +10 percentage points | +5.7 to +14.3 percentage points |
+{: .system-design-table }
+
+The first range includes harm, no change, and a useful benefit. “Inconclusive”
+is not the same as “the reminder does nothing.” The second supports a benefit
+above the illustrative 5-point minimum under this model. It says nothing by
+itself about opt-outs, second-week reading, or usefulness.
+
+**Statistical significance** asks whether the data are inconsistent with a
+specified no-effect model at a chosen threshold. **Practical significance**
+asks whether the improvement is worth its costs and harms. An interval entirely
+above zero but still below the 5-point goal could support a real yet insufficient
+benefit. A confident answer to “Is there a change?” is not automatically an
+answer to “Should we ship?”
+
+<figure class="system-design-diagram">
+<a href="{{ '/assets/images/product-success-metrics/effect-and-uncertainty.svg' | relative_url }}">
+<img src="{{ '/assets/images/product-success-metrics/effect-and-uncertainty.svg' | relative_url }}"
+alt="Both hypothetical samples show a 10-percentage-point completion gain. With 100 independent readers per group, the approximate interval spans harm and benefit. With 1,000 per group, it is narrower and above the illustrative 5-point worthwhile-benefit threshold. Neither interval establishes the other guardrails."
+loading="lazy" width="900" height="480">
+</a>
+<figcaption>Figure 2. The same observed gain can support different decisions
+when its uncertainty changes. Ranges are illustrative, not rollout guarantees.
+Select the diagram to open it at full size.</figcaption>
+</figure>
+
+Before launch, agree with the analyst:
+
+- **The smallest worthwhile effect:** here, a 5-point completion gain. Smaller
+  effects generally need more observations to distinguish from ordinary variation.
+- **Power:** the planned chance of detecting a specified effect if it exists
+  under the model. Agree it alongside the acceptable false-alarm risk; neither
+  eliminates mistakes. For example, 80% power means roughly 80 of 100 comparable
+  repeated tests would detect that specified effect if it were real, not an
+  80% chance the reminder works. Size for the guardrails too, especially rare harms.
+- **The independent unit:** 1,000 clicks from one reader are not 1,000 readers.
+  Shared accounts or infrastructure may require grouped assignment and analysis.
+- **The evaluation period:** cover relevant behavior cycles and delayed outcomes.
+  More sign-ups today cannot reveal next week's return today.
+- **The decision rule:** assess benefit and each harm limit with appropriate
+  uncertainty bounds. Looking at many metrics, segments, or repeated interim
+  results needs a method that accounts for those extra opportunities for false alarms.
+
+For the opt-out guardrail, an increase that is *not statistically significant*
+is not sufficient: the plausible increase must stay within the agreed 2-point
+limit. The analyst should choose methods suited to the counts and assignment;
+simple normal approximations can be unreliable for small or rare-event samples.
+[NIST's comparison of two proportions](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+explains why sample conditions matter.
+[Microsoft's pre-experiment guidance](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+connects effect size, power, assignment, and duration to experiment planning.
+
+**Try it:** completion clearly improves, but the plausible opt-out increase
+ranges from zero to 4 percentage points. The limit is 2. Would you expand?
+
+**Model reasoning:** no. The result has not ruled out unacceptable harm.
+Plan further evidence or simplify the reminder; do not describe uncertainty
+as safety. A confirmed serious harm still needs action before statistical certainty.
+
+### Apply the scorecard to a cloud execution engine
+
 Return to the execution engine. The rollout owner is the engineering lead. For two weekly
 cycles, compare recurring production workloads supported by both engines, assigning each
 workload to the old or new engine for the whole pilot. Use execution logs for timing and
 correctness and metering records for cost. Compare like workload types and sizes.
 Two weeks is illustrative: extend the pilot if it does not cover representative workload
 cycles or provide enough evidence to assess the guardrails.
+
+**Read the comparison in ordinary words:** the old engine is the **control**,
+the new one is the **treatment**, and timing and outcome logs are **telemetry**.
+Random assignment reduces systematic differences between groups; it does not
+fix missing records or an unrepresentative sample.
+
+*Analogy:* comparing two checkout lanes is fairer if shoppers are assigned
+without choosing the faster-looking lane. If all small baskets choose the new
+lane, its speed may reflect the baskets, not the lane.
 
 | Role and measure | Baseline | Target | Interpretation |
 | --- | --- | --- | --- |
@@ -467,6 +800,16 @@ in customer cost per correct result, including failed attempts and retries. The 
 submitted jobs failing rises from 0.5% to 1.2%. PSAT
 is unchanged. **Would you expand?** Success is now **98.8%**, below the agreed **99.5%**
 floor. The speed and cost gains—and unchanged sentiment—do not cancel out that harm.
+
+<figure class="system-design-diagram">
+<a href="{{ '/assets/images/product-success-metrics/benefit-without-hidden-harm.svg' | relative_url }}">
+<img src="{{ '/assets/images/product-success-metrics/benefit-without-hidden-harm.svg' | relative_url }}"
+alt="The hypothetical new engine reduces successful-job time from 100 to 75 seconds and cost per correct result from 10 dollars to 8.50 dollars, but correct completion falls from 99.5 to 98.8 percent. Pause expansion when evidence establishes the reliability breach; uncertain evidence is also not permission to expand."
+loading="lazy" width="900" height="600">
+</a>
+<figcaption>Figure 3. Two gains do not cancel a breached reliability floor.
+The decision depends on credible comparisons, not favorable headlines.</figcaption>
+</figure>
 
 If the comparison credibly establishes the breach, the lead pauses expansion and investigates
 the failed jobs. If there are too few jobs to distinguish harm from ordinary variation,
@@ -485,12 +828,26 @@ Validate assignment, exposure, and telemetry. Investigate **sample-ratio mismatc
 test-group split unexpectedly far from the planned allocation after accounting for random
 variation. Resolve data-quality problems before interpreting an encouraging result.
 
+**Try it:** a timing event is recorded only for successful jobs. The new engine
+times out on difficult jobs, so its recorded median improves. What should you do?
+
+**Model reasoning:** successful-job time can be useful, but the full submission
+population and missing outcomes must stay visible. Compare correct completion
+and cost including failures and retries; do not describe dropped difficult jobs
+as efficiency gains.
+
 ## 10. Evolve the metrics and the operating rhythm
 
 **Leading indicators** provide earlier evidence about a later outcome; **lagging indicators**
 report outcomes already realized. Activation may precede retention or revenue, but the
 relationship is a hypothesis to validate. Raising an early signal does not automatically
 cause the later outcome.
+
+*Analogy:* attending exercise classes is a leading indicator; a later health
+check is lagging. Attendance can warn you early, but only if the classes
+actually help. Signing in and leaving would raise attendance without
+improving health, just as opening an app without reading would raise a
+usage chart without delivering value.
 
 | Stage | Measurement emphasis |
 | --- | --- |
@@ -525,6 +882,76 @@ outcome review, and quarterly strategic economics and satisfaction review. Adapt
 product; severe harm needs faster intervention. Give every important metric an owner and
 an action, not simply a chart.
 
+## Practice: measure another product without rewarding the wrong behavior
+
+A clinic makes appointment booking faster. The number of bookings rises, but
+patients make more duplicate reservations and miss more visits.
+
+**Your task:** choose an outcome, a denominator, and two guardrails.
+
+**Model reasoning:** measure eligible patients completing an appropriate booking
+and subsequently attending or rescheduling within the intended window. Observe
+booking time separately. Track duplicate bookings and missed appointments, with
+clear cancellation rules; avoid counting unnecessary visits as value. A faster
+form is an output benefit, not proof of a better care journey. This is a measurement
+exercise, not clinical guidance.
+
+## Optional depth: a decision for seasoned PMs
+
+**Illustrative constraints:** six weeks to decide on the new execution engine,
+limited capacity for parallel old/new infrastructure, and one analyst shared
+with another launch. Sales wants expansion; a major account has unusually large
+jobs; some result-quality checks take days.
+
+**Decide:** how much evidence is enough, what can expand, and what must wait?
+
+**One defensible approach:**
+
+- Predefine eligible workload classes and measure comparable results, time,
+  and total cost. Coordinate with the analyst on assignment and sample needs.
+- Do not let the largest account's execution volume hide smaller accounts'
+  regressions. Report account-level and execution-weighted views.
+- Keep correctness checks complete before calling a job successful. If validation
+  is pending, it is not yet a verified correct outcome.
+- Reserve enough budget to observe representative workload cycles. A six-week
+  deadline cannot create the missing seasonal or delayed-quality evidence.
+- Expand only proven unaffected classes, if technical isolation and the
+  guardrails support it. Record excluded classes and the evidence needed to
+  include them; do not silently change the denominator.
+- Define pause and recovery ownership. Switching back may cost capacity and
+  require compatibility checks, not just a dashboard decision.
+- Report immediate revenue changes separately from possible future retention
+  or expansion. Finance validates accounting, engineering owns safe rollout,
+  and PM/research own the customer-value interpretation together.
+
+**Evidence that changes the decision:** stable cohort comparisons, delayed
+correctness results, cost including parallel service and retries, support
+burden, and meaningful customer outcomes. If the data are not trustworthy,
+report “not yet known,” not “no harm.”
+
+## Glossary for your first metrics review
+
+| Term | Plain-language reminder |
+|---|---|
+| Numerator / denominator | Count that meets the condition / population being measured |
+| Baseline / target | Starting comparison / intended result under a defined window |
+| Percentage point | Absolute difference between two percentages |
+| Cohort | Fixed starting group followed over time |
+| Activation / retention | First meaningful value / continued meaningful use |
+| Conversion / churn | Defined next step / departure under a stated rule |
+| North Star / input | Core customer-value direction / proposed driver |
+| Guardrail | Limit on harm that constrains the decision |
+| P50 / P95 | Median / value at or below which 95% of observations fall |
+| Account / workload | Customer organization / application or task using the service |
+| Revenue / margin | Earned money / remainder after specified costs |
+| GRR / NRR | Retained starting-cohort revenue without / with expansion |
+| Telemetry | Recorded behavior and diagnostic data |
+| Control / treatment | Comparison experience / changed experience in a test |
+| Confidence interval | Model-based uncertainty range around an estimated effect |
+| Statistical / practical significance | Evidence against a no-effect model / benefit worth its costs and risks |
+| Power | Planned chance to detect a specified effect under the test's assumptions |
+| CSAT / PSAT / NPS | Experience satisfaction / explicitly defined product satisfaction / recommendation likelihood |
+
 ## Take one decision into your next metrics review
 
 Choose one product or feature and complete its scorecard. Ask: **"What customer outcome are
@@ -556,5 +983,8 @@ entry provides deeper guidance on trustworthy measurement and experiments.
    Defines the recommendation question and promoter/detractor scoring.
 7. **[Microsoft Research: Patterns of Trustworthy Experimentation](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/).**
    Optional depth on outcome measures, guardrails, segmentation, and data-quality checks.
+   Pair with the [pre-experiment guidance](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)
+   for planning power and duration, and [NIST's comparison of two proportions](https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm)
+   for the statistical assumptions behind comparing rates.
 
 > *Note: This blog post was written with assistance from AI*
