@@ -3,6 +3,7 @@ layout: post
 title: "Product Sense: From \"Build a Fridge\" to a Product Worth Building"
 seo_title: "Product Sense: The PRODUCT Framework for PMs | Arshad Ali"
 date: 2026-11-25
+last_modified_at: 2026-11-29
 published: true
 home_category_featured: Product-Management
 description: "Use the PRODUCT framework to turn an ambiguous product idea into a defensible decision, with a hypothetical Amazon fridge example, interview guidance, and practical trade-offs."
@@ -13,6 +14,7 @@ categories:
 tags:
   - product-management
   - product-strategy
+  - customer-discovery
 feature-img: "assets/images/product-sense-product-framework/banner-v2.png"
 feature-title: ""
 ---
@@ -21,21 +23,52 @@ feature-title: ""
 
 **Amazon wants to design and build a fridge. What would you propose?**
 
-It is tempting to start with cameras, a touchscreen, recipe recommendations, and automatic
-grocery orders. But those are solutions. We have not established who needs them, what
-problem matters, or why Amazon should own an appliance to solve it.
+Before drawing a fridge, look at the groceries inside one. This hypothetical
+design exercise starts with a single discarded carton of milk, not an Amazon
+initiative or a report of customer research.
 
-That gap is where **product sense** shows up: making defensible product decisions when
-customer needs, business goals, technical constraints, and uncertainty intersect.
-Creativity supplies options; judgment chooses which deserve investment.
+## Start here: a decision before a framework
 
-I use **PRODUCT** as a memory aid for seven decisions. Whether you're evaluating a feature
-request or designing a new product, it helps connect what customers need with what your
-team can build and sustain. In this hypothetical case, start with
-two people who share the shopping: one is at the store, and the other has already bought
-milk. Intuition suggests a shared list. Product sense asks whether the second purchase
-was a mistake in the first place, then looks for the simplest remedy that works.
-This is a design exercise, not an Amazon initiative or a report of customer research.
+Imagine **Maya and Leo**, two adults who share a kitchen. Maya buys milk on her
+way home; Leo has already bought some. A week later, one carton is thrown away.
+Maya asks for a fridge that automatically orders groceries.
+
+If you have worked in customer support, you may recognize the useful first
+question: “Walk me through the last time this happened.” If both shoppers
+checked the same outdated list, sharing purchase updates might help. If Leo
+bought the milk on purpose and dinner plans changed, a perfectly accurate
+list would not have saved it. Ask which story fits before choosing the remedy.
+
+That judgment is **product sense**: deciding whose problem matters, comparing
+ways to help, and knowing what evidence would make you change your mind.
+It can lead to a better fridge, but it can also lead to not building one.
+
+**A product** is a continuing way to help people accomplish something, not just
+an object or an app. In this case, the job is planning, buying, and using food.
+A **feature** is one capability inside that product, such as a shared list.
+The PM helps decide **which problem is worth solving, for whom, and how to learn
+whether the solution helps**. Designers, researchers, engineers, and business
+specialists contribute different expertise; the PM does not replace them.
+
+*Analogy:* if a traveler asks for a faster car, first find out where they need
+to go. A nearby train might solve their problem better. Product sense is the
+judgment to examine the journey before buying the car.
+
+Three distinctions will recur:
+
+| Distinction | Maya and Leo's example | Why it matters |
+|---|---|---|
+| Problem versus solution | Unintended duplicate purchases versus an automatic-ordering fridge | Many solutions can address one problem; a request does not prove its cause |
+| Evidence versus hypothesis | A reconstructed purchase and disposal versus “a camera would stop waste” | A hypothesis is an explanation or prediction still needing a test |
+| Output versus outcome | Launching a shared list versus less avoidable food discarded | Shipping something does not establish that it helped |
+{: .system-design-table }
+
+**How to read:** newcomers can read P through C in order and stop
+after the [first plan](#c-craft-the-vision-and-a-testable-plan). Return for
+[measurement](#t-track-outcomes-and-learn-before-scaling) and practice later.
+Seasoned PMs can go to the [constrained investment exercise](#optional-depth-a-six-week-decision-for-seasoned-pms).
+Interview candidates can use the [interview section](#optional-practice-product-in-an-interview).
+The [glossary](#glossary-for-your-first-product-discussion) is a reminder, not required homework.
 
 ## The PRODUCT framework
 
@@ -51,6 +84,11 @@ This is a design exercise, not an Amazon initiative or a report of customer rese
 {: .system-design-table }
 
 The steps give the discussion an order. Evidence can send you back to an earlier choice.
+
+PRODUCT is this article's memory aid, not a universal hiring rubric or a
+requirement to follow seven steps mechanically. In a real team, the work repeats:
+a cost estimate can change the first market, and research can invalidate the
+problem. *Analogy:* a map guides a journey; a closed road still requires a new route.
 
 ## P: Establish purpose and context
 
@@ -83,6 +121,16 @@ actually reduce short-term basket spend.
 Reliable cooling is a non-negotiable constraint for any appliance: a dangerous failure
 cannot be traded for shopping convenience.
 
+**Context in plain language:** an **objective** is the change we want now;
+**scope** is what this decision includes and excludes; a **constraint** is a
+boundary such as six weeks, limited funding, or safe cooling. *Analogy:* planning
+dinner starts with who is eating, how much time you have, and dietary restrictions,
+not with a list of kitchen gadgets.
+
+**Checkpoint:** write the purpose in one sentence without naming a feature.
+“Help shared-shopping households avoid food they cannot use” leaves room for
+a list, a bin, a layout change, or no new product.
+
 ## R: Recognize the ecosystem and choose users
 
 A fridge serves more than its purchaser. The buyer, shopper, cook, other residents,
@@ -108,6 +156,23 @@ a household, and whether the company can serve them better than existing lists o
 A segment with strong need but no affordable route to service may not be a viable first market.
 
 Other segments still inform accessibility and safety requirements.
+
+An **ecosystem** means everyone who uses, pays for, maintains, or is affected
+by the product. A **segment** is a group sharing a meaningful need or behavior.
+Maya is not “all adults aged 25–45”; she belongs to a household where several
+people shop independently.
+
+*Analogy:* a school lunch service must serve children, parents, cooks, and
+staff, but it cannot optimize every menu for every person at once. Choosing a
+first group focuses learning; it does not excuse excluding accessibility or safety.
+
+**Try it:** Leo updates the list, but Maya never opens it. Is “shared-shopping
+households” enough of a target definition?
+
+**Model reasoning:** no. Adoption depends on both people changing their routine.
+Research why Maya does not use it, and whether the product can help without
+requiring constant participation. A willing purchaser is not the same as a
+household able to sustain the workflow.
 
 ## O: Observe the journey and find the underlying problem
 
@@ -147,6 +212,25 @@ Even if households waste food because they cannot see what they have, that estab
 customer problem, not a reason for Amazon to build a fridge. If a removable bin solves it,
 what would a new appliance do better?
 
+### Ask about the event, not the imagined feature
+
+**Less useful:** “Would you like a smart fridge that prevents waste?”
+
+**More useful:** “Tell me about the last time food was thrown away. Who bought
+it? Where was it stored? When did someone notice it? What did you try?”
+
+Suppose Maya says the milk was bought intentionally for guests who canceled.
+The initial duplicate-purchase hypothesis weakens. Suppose instead she says
+Leo texted her after she had already checked out. Now coordination timing
+deserves investigation. These are hypothetical interview responses, not research findings.
+
+*Analogy:* a mechanic diagnoses the noise your car actually makes; asking whether
+you want a new engine skips diagnosis. A **workaround** is the current remedy,
+such as a paper list, a photo of the shelf, or a text message.
+
+**Checkpoint:** you should be able to name the problem, its current workaround,
+and what evidence could prove your explanation wrong.
+
 ## D: Develop different ways to solve it
 
 Generate alternatives before defending a favorite. Ask whether you can remove the work,
@@ -170,6 +254,17 @@ manufacturing exposure but create integration and service dependencies.
 The shared list and bin need not be the best final product to be the best first test.
 Of these three options, they let us try the routine without building an appliance.
 
+**Prototype** means a representation used to answer a question, not necessarily
+a finished product. Paper screens can test whether Maya understands “already
+bought”; a removable bin can test whether food is noticed. Neither proves
+customers will pay for a manufactured fridge.
+
+*Analogy:* try furniture with cardboard footprints before rebuilding the room.
+The mockup teaches layout, not plumbing or structural safety.
+
+**Checkpoint:** each alternative needs its own mechanism and test. “Add AI”
+is a technology label, not an explanation of why less food would be discarded.
+
 ## U: Understand trade-offs and recommend a direction
 
 Evaluate **customer value, strategic alignment, feasibility, business viability, and risk**.
@@ -192,6 +287,19 @@ objective truth. A low-confidence transformative idea may merit discovery rather
 safety and security prerequisites should not compete as optional feature scores. Explain
 the decision and the alternatives you deferred. For a deeper method, see
 [Product Prioritization]({% post_url 2026-11-24-product-feature-prioritization %}).
+
+**Feasibility** asks whether the solution can be built and operated.
+**Viability** asks whether the value and economics make it worth sustaining.
+**Strategic fit** asks whether it advances this company's chosen direction.
+An accurate camera can be feasible but not viable if correction and support
+cost too much.
+
+**Opportunity cost** is what you cannot do with the same money and time.
+*Analogy:* buying a fancy oven may leave no budget to repair the refrigerator.
+The “best” idea must be better than the alternatives it displaces.
+
+**Checkpoint:** name your recommendation, what you give up, and the evidence
+that would change your choice. Confidence is not the absence of uncertainty.
 
 ## C: Craft the vision and a testable plan
 
@@ -243,6 +351,15 @@ workflow, engineering checks feasibility, and appliance/service specialists eval
 physical risks and lifecycle costs. State any human-assisted operation transparently.
 Validate data deletion, permission controls, connectivity loss, and correction paths.
 
+*Analogy for vision, strategy, and roadmap:* the destination is “a kitchen with
+less wasted food”; the strategy is taking the low-effort coordination route;
+the roadmap is the next stages along it. A roadmap is not proof that every
+later stage will happen.
+
+**Checkpoint:** the first test should answer a risky question, not just shrink
+your favorite final product. If the bin works, stopping before an appliance is
+a successful decision, not a failure to be ambitious.
+
 ## T: Track outcomes and learn before scaling
 
 A household can update its list every day and still throw away just as much food.
@@ -277,6 +394,37 @@ and privacy remain requirements regardless of the benefit.
 > weigh what they record using the same method. Weighing improves the quantity estimate;
 > it does not recover food nobody logged.
 
+### A decision rule, with illustrative numbers
+
+Before the pilot, suppose the team agrees to look for **at least 100 grams less
+avoidable disposal per household per week**, with **no more than five extra
+minutes of household upkeep per week**. These numbers are teaching assumptions,
+not evidence of a meaningful threshold for actual households.
+
+Use the same method in the test and comparison groups. Count the combined effort
+of Maya and Leo, not just the person who installs the list. Report missing diary
+weeks and whether plausible missing values change the conclusion.
+
+- If the evidence supports the waste benefit and stays within the effort limit,
+  continue testing whether it lasts and whether households will pay.
+- If waste falls but upkeep exceeds five minutes, simplify the workflow.
+- If the result is uncertain, keep the experiment limited or improve measurement.
+- If the routine works without a new fridge, do not treat that as evidence for
+  manufacturing one. Test the appliance's additional value separately.
+
+*Analogy:* a diet that saves money but takes hours of extra cooking may not fit
+the household. Benefit and burden must be measured together.
+
+<figure class="system-design-diagram">
+<a href="{{ '/assets/images/product-sense-product-framework/evidence-before-appliance.svg' | relative_url }}">
+<img src="{{ '/assets/images/product-sense-product-framework/evidence-before-appliance.svg' | relative_url }}"
+alt="Test whether the shared list and bin reduce waste within an effort limit. If they do not, revise the routine. If they do, ask whether a new fridge adds value beyond that routine. Only evidence of that added value justifies an appliance pilot."
+loading="lazy" width="900" height="600">
+</a>
+<figcaption>Figure 1. Evidence for a useful routine is not automatically evidence
+for a new appliance. Each investment needs its own question.</figcaption>
+</figure>
+
 The diagram recaps the case. Select it to open at full size.
 
 <figure class="system-design-diagram">
@@ -285,7 +433,7 @@ The diagram recaps the case. Select it to open at full size.
 alt="The seven PRODUCT steps connect household coordination to a low-cost test before appliance tooling. Evidence can change an earlier choice."
 loading="lazy" width="900" height="690">
 </a>
-<figcaption>Figure 1. If the removable bin solves the problem, the evidence changes the product recommendation.</figcaption>
+<figcaption>Figure 2. If the removable bin solves the problem, the evidence changes the product recommendation.</figcaption>
 </figure>
 
 ## Write the decision on one page
@@ -313,6 +461,16 @@ solutions, recommend a focused first experience, and finish with measures and ri
 Invite challenges and update the recommendation when the interviewer changes a constraint.
 Do not recite a memorized monologue or list options without deciding.
 
+**Weak answer:** “Amazon has AI, so put cameras in the fridge and reorder food.”
+
+**Stronger answer:** “I would first test whether shared-shopping households
+discard food because information arrives too late. A shared list and visible bin
+test that cheaply. Cameras are justified only if their additional benefit exceeds
+recognition errors, correction work, privacy risk, and lifecycle cost.”
+
+The stronger answer chooses, explains, and leaves room to change. It does not
+pretend the hypothetical research has already happened.
+
 **Close with your recommendation:**
 
 > “I’d start with a shared shopping list and a ‘use-first’ bin in the fridge people already
@@ -333,6 +491,65 @@ Five ways to practice between interviews:
 
 A sound decision can fail; a poor one can succeed through luck. Review what you knew when
 you chose, then revisit the choice in light of what actually happened.
+
+## Practice in a different product
+
+A clinic asks for an AI appointment-scheduling app. Patients frequently miss
+appointments. Apply PRODUCT before proposing reminders.
+
+**Model reasoning:** distinguish forgetting from transport problems, inaccessible
+booking, or inability to leave work. Interview about recent missed appointments;
+choose a behavior-based segment; compare reminders, easier rescheduling, and
+better appointment times. Count attended or appropriately rescheduled appointments,
+not messages sent. Protect privacy and avoid making cancellation so difficult
+that attendance metrics improve by harming patients. This is a product exercise,
+not clinical guidance.
+
+## Optional depth: a six-week decision for seasoned PMs
+
+**Hypothetical constraints:** six weeks, a fixed research budget, one designer,
+and access to an appliance partner. Leadership wants a hardware prototype;
+the household routine has not yet been validated. Safe cooling and informed
+consent are non-negotiable.
+
+**Decide:** how would you use the budget, what would you refuse to promise, and
+what evidence would justify the next investment?
+
+**One defensible plan:**
+
+- Reserve research capacity for a routine test and a comparison group rather
+  than spending all funding on a showpiece.
+- Use a nonfunctional layout mockup for retrieval tasks, clearly separate from
+  a food-storage device. Let appliance specialists define any safe working pilot.
+- Compare the list-and-bin routine with the current workflow. If it helps,
+  test whether layout adds value; neither question establishes long-term economics.
+- Obtain partner estimates for manufacture, distribution, repair, warranty, and
+  software support. A willing partner does not establish integration rights or profit.
+- Agree stage gates: continue only with credible customer benefit, tolerable
+  burden, a viable ownership model, and safety clearance. If six weeks is too
+  short, report the unanswered question instead of declaring validation.
+- Preserve a stop option. Explain to leadership why recommending the bin,
+  partnering, or not launching can be better than meeting an arbitrary hardware milestone.
+
+**The advanced trade-off:** the test best suited to win internal enthusiasm may
+not be the test that most reduces investment risk. Name the decision owner and
+the evidence they need before committing scarce capital.
+
+## Glossary for your first product discussion
+
+| Term | Plain meaning in this case |
+|---|---|
+| Customer job | What people are trying to accomplish: buy and use food |
+| Hypothesis | A testable explanation or prediction, not a finding |
+| Segment | People sharing a need or behavior worth focusing on |
+| Discovery | Learning which problem and assumptions deserve investment |
+| Validation | Gathering evidence for a particular claim, with stated limits |
+| Prototype | A representation answering a design question |
+| MVP | A small usable offering that tests a value hypothesis |
+| Pilot | A limited real-world trial with known boundaries |
+| Feasibility / viability | Can we build and operate it / is it worth sustaining? |
+| Guardrail | A burden or harm limit that the benefit must not override |
+| Opportunity cost | The alternative that the chosen investment displaces |
 
 **Product sense is conviction in a defensible choice, paired with humility when evidence
 challenges it.** The fridge is the practice prompt; the transferable skill is connecting
@@ -356,4 +573,5 @@ company context and the physical-product safety boundary.
    not evidence of an Amazon fridge initiative.
 6. **[FDA: Are You Storing Food Safely?](https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely).**
    Explains why food storage and safety require more than visual inspection or a date cue.
+
 > *Note: This blog post was written with assistance from AI*
