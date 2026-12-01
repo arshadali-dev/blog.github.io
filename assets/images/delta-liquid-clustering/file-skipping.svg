@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="510" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+  <title id="title">File locality makes statistics more selective</title>
+  <desc id="desc">An illustrative customer 100 filter retains four files with overlapping min and max ranges. After a simplified layout improvement, one file is a candidate and three can be skipped. This is not a measured Z-Order or liquid clustering output.</desc>
+  <rect width="1100" height="510" rx="18" fill="#faf8ff"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="40" y="47" fill="#241538" font-size="26" font-weight="700">Same rows. More useful file boundaries.</text>
+    <rect x="40" y="66" width="1020" height="48" rx="10" fill="#392357"/>
+    <text x="60" y="97" fill="#fbf8ff" font-size="20">Filter: customer_id = 100</text>
+    <text x="40" y="151" fill="#392357" font-size="21" font-weight="700">Overlapping ranges</text>
+    <text x="594" y="151" fill="#392357" font-size="21" font-weight="700">Simplified improved locality</text>
+    <g fill="#fff" stroke="#9582b8" stroke-width="2">
+      <rect x="40" y="174" width="454" height="52" rx="8"/>
+      <rect x="40" y="240" width="454" height="52" rx="8"/>
+      <rect x="40" y="306" width="454" height="52" rx="8"/>
+      <rect x="40" y="372" width="454" height="52" rx="8"/>
+    </g>
+    <g fill="#392357" font-size="18">
+      <text x="57" y="207">File A: 1-900</text><text x="290" y="207">Candidate</text>
+      <text x="57" y="273">File B: 20-850</text><text x="290" y="273">Candidate</text>
+      <text x="57" y="339">File C: 5-700</text><text x="290" y="339">Candidate</text>
+      <text x="57" y="405">File D: 30-999</text><text x="290" y="405">Candidate</text>
+    </g>
+    <path d="M512 297 H562 M549 284 L562 297 L549 310" fill="none" stroke="#62468c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="594" y="174" width="466" height="52" rx="8" fill="#fff2cb" stroke="#9d6c00" stroke-width="2"/>
+    <g fill="#f1edf7" stroke="#9582b8" stroke-width="2" stroke-dasharray="6 4">
+      <rect x="594" y="240" width="466" height="52" rx="8"/>
+      <rect x="594" y="306" width="466" height="52" rx="8"/>
+      <rect x="594" y="372" width="466" height="52" rx="8"/>
+    </g>
+    <g fill="#392357" font-size="18">
+      <text x="611" y="207">File W: 1-199</text><text x="861" y="207" font-weight="700">Candidate</text>
+      <text x="611" y="273">File X: 200-499</text><text x="861" y="273">Skip: min &gt; 100</text>
+      <text x="611" y="339">File Y: 500-799</text><text x="861" y="339">Skip: min &gt; 100</text>
+      <text x="611" y="405">File Z: 800-999</text><text x="861" y="405">Skip: min &gt; 100</text>
+    </g>
+    <text x="40" y="460" fill="#514166" font-size="17">A candidate may contain a match; the reader still evaluates the predicate.</text>
+    <text x="40" y="486" fill="#514166" font-size="17">Illustrative ranges only. Multidimensional layouts do not guarantee disjoint ranges.</text>
+  </g>
+</svg>

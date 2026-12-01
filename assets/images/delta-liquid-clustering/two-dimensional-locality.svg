@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-labelledby="title desc">
+  <title id="title">Locality across customer and product dimensions</title>
+  <desc id="desc">Two groups of purchases occupy nearby neighborhoods on a customer-product grid. Vertical and horizontal filter bands intersect the lower-left group but not the upper-right group. The picture illustrates locality, not exact curve traversal or guaranteed file boundaries.</desc>
+  <rect width="900" height="360" rx="14" fill="#fbf8ff"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#241538">
+    <text x="32" y="34" font-size="21" font-weight="700">Two filter dimensions, one physical file layout</text>
+    <path d="M95 65V297H555" fill="none" stroke="#392357" stroke-width="2"/>
+    <text x="260" y="334" font-size="18">Customer ID increases</text>
+    <text x="28" y="263" font-size="17" transform="rotate(-90 28 263)">Product ID increases</text>
+    <rect x="162" y="70" width="29" height="223" fill="#fbbf24" opacity=".35"/>
+    <rect x="99" y="232" width="450" height="26" fill="#fbbf24" opacity=".35"/>
+    <rect x="130" y="200" width="130" height="80" rx="12" fill="none" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4"/>
+    <rect x="355" y="90" width="145" height="95" rx="12" fill="none" stroke="#6d28d9" stroke-width="2" stroke-dasharray="6 4"/>
+    <g fill="#392357">
+      <circle cx="176" cy="244" r="6"/><circle cx="150" cy="221" r="6"/>
+      <circle cx="217" cy="248" r="6"/><circle cx="238" cy="218" r="6"/>
+      <circle cx="380" cy="119" r="6"/><circle cx="408" cy="151" r="6"/>
+      <circle cx="465" cy="113" r="6"/><circle cx="476" cy="160" r="6"/>
+    </g>
+    <text x="590" y="100" font-size="19" font-weight="700">Each dot is a purchase.</text>
+    <text x="590" y="139" font-size="17">Dashed boxes: nearby records</text>
+    <text x="590" y="163" font-size="17">that might share files.</text>
+    <text x="590" y="209" font-size="17">Amber bands: one customer</text>
+    <text x="590" y="233" font-size="17">or one product filter.</text>
+    <text x="590" y="279" font-size="17">Locality can let either filter</text>
+    <text x="590" y="303" font-size="17">exclude distant file ranges.</text>
+  </g>
+</svg>

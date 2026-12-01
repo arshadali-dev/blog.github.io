@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="400" viewBox="0 0 1100 400" role="img" aria-labelledby="title desc">
+  <title id="title">Changing liquid clustering keys is not historical reclustering</title>
+  <desc id="desc">Change clustering keys in metadata, use ordinary optimize for eligible data, and explicitly run optimize table full when historical data must align with the new keys. Already clustered files on different keys remain unchanged by ordinary optimization.</desc>
+  <rect width="1100" height="400" rx="18" fill="#faf8ff"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="36" y="46" fill="#241538" font-size="25" font-weight="700">Policy change is not physical convergence</text>
+    <text x="36" y="78" fill="#514166" font-size="18">Upstream Delta Lake 3.3.2: customer keys become product keys</text>
+    <g fill="#fff" stroke="#9582b8" stroke-width="2">
+      <rect x="36" y="111" width="306" height="194" rx="12"/>
+      <rect x="396" y="111" width="306" height="194" rx="12"/>
+      <rect x="756" y="111" width="308" height="194" rx="12"/>
+    </g>
+    <g fill="#392357" font-size="20" font-weight="700">
+      <text x="56" y="148">1. Change keys</text>
+      <text x="416" y="148">2. Incremental work</text>
+      <text x="776" y="148">3. Align history</text>
+    </g>
+    <g fill="#514166" font-size="17">
+      <text x="56" y="185">ALTER TABLE ... CLUSTER BY</text>
+      <text x="56" y="221">Metadata follows product_id.</text>
+      <text x="56" y="251">Old files stay as they are.</text>
+      <text x="416" y="185">OPTIMIZE table_name</text>
+      <text x="416" y="221">Handles eligible data.</text>
+      <text x="416" y="251">Old-key clustered files stay.</text>
+      <text x="776" y="185" font-weight="700">OPTIMIZE table_name FULL</text>
+      <text x="776" y="221">Reclusters history as needed.</text>
+      <text x="776" y="251">Plan compute and I/O cost.</text>
+    </g>
+    <g stroke="#62468c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M353 207 H384 M373 196 L384 207 L373 218"/>
+      <path d="M713 207 H744 M733 196 L744 207 L733 218"/>
+    </g>
+    <rect x="36" y="325" width="1028" height="45" rx="9" fill="#392357"/>
+    <text x="55" y="354" fill="#fbf8ff" font-size="18">Step 3 is an explicit choice, not an automatic consequence of repeating step 2.</text>
+  </g>
+</svg>
