@@ -83,6 +83,24 @@ Jekyll reads these subfolders without changing public URLs. Keep existing
 When moving a source article, update its download generator's `POST` path and
 regenerate companion notebooks to refresh their source-path metadata.
 
+## OSS authoring skill
+
+Use [`/oss-blogger`](.github/skills/oss-blogger/SKILL.md) for open-source software,
+vendor-neutral tooling, and engineering fundamentals. It follows the Fabric
+Spark Blogger outline-and-draft workflow, but defaults to
+`General-OSS-Fundamentals` and uses distinct plum/violet-and-amber banners rather
+than Fabric green or PM navy/teal. The bundle includes an
+[article template](.github/skills/oss-blogger/templates/oss-post-template.md) and an
+[unpublished explanation example](.github/skills/oss-blogger/examples/parquet-row-groups.md).
+Supported hands-on exercises default to Microsoft Fabric Runtime, with verified
+component versions, notebook setup, before/after validation, and cleanup last.
+Topics unsupported by that runtime use an explicitly justified alternative.
+The skill distinguishes documented behavior from code actually executed in Fabric.
+It also requires version-scoped claims, separate policy/rewrite and
+pruning/pushdown evidence, explicit migration targets and recovery boundaries,
+and a fresh-reader review that removes redundancy without hiding safety guidance.
+The shared article outline, metadata, tag placement, and navigation rules still apply.
+
 ## Local preview
 
 Production and Linux CI use the Ruby version in [`.ruby-version`](.ruby-version).
