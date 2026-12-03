@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="960" viewBox="0 0 800 960" role="img" aria-labelledby="title desc">
+  <title id="title">Hash, merge and nested-loop matching</title>
+  <desc id="desc">Hash builds a customer-key lookup and probes key 7. Merge walks ordered keys 2,7,9 and 2,7,8, matching 2 and 7. Nested loop tests amount 50 against four half-open price bands and matches the band 26 less than or equal to amount less than 51.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d4695"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#241538}.title{font-size:27px;font-weight:700}.label{font-size:23px}.small{font-size:20px}.box{fill:#eee8fa;stroke:#8462a7;stroke-width:2}.match{fill:#fff6de;stroke:#a87616;stroke-width:2}.line{fill:none;stroke:#6d4695;stroke-width:2.5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="800" height="960" rx="14" fill="#fcfaff"/>
+  <text x="26" y="40" class="title">HASH: BUILD ONCE, THEN PROBE</text>
+  <rect x="26" y="70" width="207" height="120" rx="9" class="box"/>
+  <text x="43" y="104" class="label">Customer keys</text><text x="43" y="148" class="label">7, 2, 9</text>
+  <path d="M241 129H302" class="line"/><text x="251" y="106" class="small">build</text>
+  <rect x="314" y="70" width="460" height="120" rx="9" class="match"/>
+  <text x="335" y="104" class="label">Key-based lookup</text>
+  <text x="335" y="146" class="label">2: details</text><text x="478" y="146" class="label">7: details</text><text x="625" y="146" class="label">9: details</text>
+  <rect x="26" y="217" width="207" height="55" rx="9" class="box"/><text x="43" y="252" class="label">Order key: 7</text>
+  <path d="M241 245H530V177" class="line"/>
+  <text x="271" y="231" class="small">probe by key</text>
+  <text x="26" y="305" class="small">Select a candidate bucket; verify actual keys before emitting matches.</text>
+  <path d="M26 331H774" stroke="#ddd3e9" stroke-width="2"/>
+  <text x="26" y="373" class="title">MERGE: WALK TWO SORTED INPUTS</text>
+  <rect x="26" y="403" width="205" height="166" rx="9" class="box"/>
+  <rect x="315" y="403" width="205" height="166" rx="9" class="match"/>
+  <text x="43" y="436" class="label">Order keys</text><text x="332" y="436" class="label">Customer keys</text>
+  <text x="110" y="477" class="label">2</text><text x="399" y="477" class="label">2</text>
+  <text x="110" y="514" class="label">7</text><text x="399" y="514" class="label">7</text>
+  <text x="110" y="551" class="label">9</text><text x="399" y="551" class="label">8</text>
+  <path d="M239 470H304" class="line"/>
+  <path d="M239 507H304" class="line"/>
+  <text x="553" y="475" class="label">Match 2, then 7.</text>
+  <text x="553" y="514" class="small">Advance smaller keys;</text>
+  <text x="553" y="544" class="small">9 and 8 do not match.</text>
+  <text x="26" y="608" class="small">Sort first if needed. Duplicate key groups can produce many rows.</text>
+  <path d="M26 637H774" stroke="#ddd3e9" stroke-width="2"/>
+  <text x="26" y="680" class="title">NESTED LOOP: TEST CANDIDATE PAIRS</text>
+  <rect x="26" y="711" width="207" height="59" rx="9" class="box"/><text x="43" y="749" class="label">Amount: 50</text>
+  <path d="M241 741H314V797M148 797H733" fill="none" stroke="#6d4695" stroke-width="2.5"/>
+  <path d="M148 797V823" class="line"/>
+  <path d="M343 797V823" class="line"/>
+  <path d="M538 797V823" class="line"/>
+  <path d="M733 797V823" class="line"/>
+  <text x="366" y="754" class="small">Test each band.</text>
+  <g class="box">
+    <rect x="26" y="836" width="174" height="52" rx="7"/><rect x="416" y="836" width="174" height="52" rx="7"/><rect x="611" y="836" width="163" height="52" rx="7"/>
+  </g>
+  <rect x="221" y="836" width="174" height="52" rx="7" class="match"/>
+  <text x="37" y="869" class="small">1 &lt;= x &lt; 26</text>
+  <text x="232" y="869" class="small">26 &lt;= x &lt; 51</text>
+  <text x="427" y="869" class="small">51 &lt;= x &lt; 76</text>
+  <text x="622" y="869" class="small">76 &lt;= x &lt; 101</text>
+  <text x="26" y="929" class="small">Only the second band matches 50. No key lookup is used here.</text>
+</svg>

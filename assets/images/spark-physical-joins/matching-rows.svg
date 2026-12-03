@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="510" viewBox="0 0 800 510" role="img" aria-labelledby="title desc">
+  <title id="title">Match order rows with customer rows</title>
+  <desc id="desc">Orders 101 and 102 have customer 7 and both match the Retail customer row. Order 103 has customer 8 and does not match. Customer 9 has no orders. The inner-join result contains order 101 Retail and order 102 Retail.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d4695"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#241538}.title{font-size:27px;font-weight:700}.head{font-size:23px;font-weight:600}.cell{font-size:22px}.note{font-size:20px}.line{fill:none;stroke:#6d4695;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="800" height="510" rx="14" fill="#fcfaff"/>
+  <text x="26" y="40" class="title">MATCH ON customer_id</text>
+  <rect x="26" y="64" width="354" height="177" rx="9" fill="#eee8fa" stroke="#8462a7" stroke-width="2"/>
+  <rect x="420" y="64" width="354" height="177" rx="9" fill="#fff6de" stroke="#a87616" stroke-width="2"/>
+  <text x="44" y="96" class="head">Orders</text><text x="438" y="96" class="head">Customers</text>
+  <path d="M26 108H380M420 108H774" stroke="#c7b5d9" stroke-width="2"/>
+  <text x="44" y="136" class="note">order_id</text><text x="197" y="136" class="note">customer_id</text>
+  <text x="438" y="136" class="note">customer_id</text><text x="622" y="136" class="note">segment</text>
+  <text x="44" y="168" class="cell">101</text><text x="197" y="168" class="cell">7</text>
+  <text x="44" y="199" class="cell">102</text><text x="197" y="199" class="cell">7</text>
+  <text x="44" y="230" class="cell">103</text><text x="197" y="230" class="cell">8 (no match)</text>
+  <text x="438" y="168" class="cell">7</text><text x="622" y="168" class="cell">Retail</text>
+  <text x="438" y="199" class="cell">9</text><text x="622" y="199" class="cell">Business</text>
+  <path d="M203 246L287 300" class="line"/>
+  <path d="M597 246L513 300" class="line"/>
+  <text x="400" y="278" text-anchor="middle" class="head">Equal keys</text>
+  <rect x="26" y="316" width="748" height="137" rx="9" fill="#eee8fa" stroke="#8462a7" stroke-width="2"/>
+  <text x="44" y="350" class="head">Inner-join result</text>
+  <text x="355" y="350" class="note">order_id</text><text x="565" y="350" class="note">segment</text>
+  <path d="M26 365H774" stroke="#c7b5d9" stroke-width="2"/>
+  <text x="355" y="399" class="cell">101</text><text x="565" y="399" class="cell">Retail</text>
+  <text x="355" y="435" class="cell">102</text><text x="565" y="435" class="cell">Retail</text>
+  <text x="26" y="486" class="note">Only matches survive here. Order 103 and customer 9 do not appear.</text>
+</svg>
