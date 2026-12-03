@@ -36,7 +36,42 @@
   }
 }
 
+.post-content .operator-map {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  table-layout: auto;
+
+  th,
+  td {
+    min-width: 9rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  code {
+    white-space: nowrap;
+  }
+}
+
 @media print {
+  .post-content .operator-map {
+    display: table;
+    table-layout: auto;
+    overflow: visible;
+    font-size: 9pt;
+
+    th,
+    td {
+      min-width: 0;
+      padding: 0.35em 0.45em;
+    }
+
+    code {
+      font-size: 0.85em;
+    }
+  }
+
   .post-content .system-design-table {
     display: table;
     width: 100%;

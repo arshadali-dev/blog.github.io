@@ -325,9 +325,12 @@ these features belong to the site layout, not the article body.
 
 ### Visual-first explanations
 
-- Include original explanatory diagrams when a process, architecture, timeline,
-  decision tree, failure mode, or trade-off is easier to learn visually. Do not
-  stop at suggesting a diagram when it is needed to explain the article.
+- Wherever possible, add images or pictorial representations to explain concepts
+  for easier, quicker understanding. Use original diagrams, flowcharts, timelines,
+  annotated examples, or before/after views when a process, architecture, decision,
+  failure mode, or trade-off is easier to learn visually. A feature banner alone
+  is not an explanatory visual; create and integrate useful visuals rather than
+  only suggesting them.
 - Use the site's **System Design for Product Managers** article as the
   integration/quality reference: focused diagrams alongside relevant sections,
   numbered captions, descriptive alt text, and clickable full-size assets.

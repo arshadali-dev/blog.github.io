@@ -138,6 +138,10 @@ onto an established concept.
   example, and use an everyday analogy where it genuinely helps.
 - Explain where an analogy stops being accurate. Return from the analogy to
   the real mechanism and the reader's decision.
+- Wherever possible, add images or pictorial representations to explain concepts
+  for easier, quicker understanding. Use diagrams, flowcharts, annotated examples,
+  or before/after views beside the relevant explanation; a feature banner alone
+  is not an explanatory visual. Prefer useful visuals over decorative repetition.
 - Give experienced readers useful depth: execution behavior, design trade-offs,
   configuration scope, failure modes, interoperability, or tuning boundaries.
   For long guides, offer short beginner/advanced reading routes, not another TOC.
@@ -392,6 +396,8 @@ Before delivery, revise until the following are satisfied:
   respect the selected runtime's limits.
 - Front matter uses the approved category, accurate tags, matching description
   and excerpt, exactly one H1, and no placeholder asset paths or scaffold text.
+- Concepts that benefit from pictorial explanation have actual, integrated
+  visuals, not only a feature banner or a suggestion to add a diagram later.
 - The actual banner meets the OSS identity and dimensions; inline visuals are
   accurate and accessible. Do not declare a missing required visual complete.
 - Desktop/mobile and light/dark previews preserve outline behavior, metadata,

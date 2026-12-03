@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390" role="img" aria-labelledby="title desc">
+  <title id="title">Shuffle versus broadcast for a join</title>
+  <desc id="desc">Shuffle sends both inputs to workers according to key. Broadcast copies a small customer input to each worker; the orders stay in their existing partitions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d4695"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#241538}.heading{font-size:25px;font-weight:700}.label{font-size:18px}.small{font-size:16px}.box{fill:#eee8fa;stroke:#8462a7;stroke-width:2}.worker{fill:#fff6de;stroke:#a87616;stroke-width:2}.line{fill:none;stroke:#6d4695;stroke-width:2.5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1000" height="390" rx="14" fill="#fcfaff"/>
+  <path d="M500 20V365" stroke="#ddd3e9" stroke-width="2"/>
+  <text x="30" y="43" class="heading">SHUFFLE BY KEY</text>
+  <text x="535" y="43" class="heading">BROADCAST SMALL INPUT</text>
+  <rect x="30" y="78" width="170" height="55" rx="9" class="box"/><text x="49" y="112" class="label">Orders</text>
+  <rect x="30" y="204" width="170" height="55" rx="9" class="box"/><text x="49" y="238" class="label">Customers</text>
+  <rect x="305" y="78" width="165" height="70" rx="9" class="worker"/><text x="322" y="106" class="label">Worker A</text><text x="322" y="132" class="small">Matching key set</text>
+  <rect x="305" y="204" width="165" height="70" rx="9" class="worker"/><text x="322" y="232" class="label">Worker B</text><text x="322" y="258" class="small">Matching key set</text>
+  <path d="M200 94L300 105M200 118L300 222M200 219L300 132M200 245L300 249" class="line"/>
+  <text x="30" y="319" class="label">Both inputs may move.</text><text x="30" y="347" class="small">Compatible existing distribution can be reused.</text>
+  <rect x="535" y="78" width="175" height="70" rx="9" class="box"/><text x="552" y="106" class="label">Small customer</text><text x="552" y="132" class="label">input</text>
+  <rect x="805" y="78" width="165" height="77" rx="9" class="worker"/><text x="821" y="104" class="label">Worker A</text><text x="821" y="126" class="small">Orders + full</text><text x="821" y="146" class="small">lookup copy</text>
+  <rect x="805" y="204" width="165" height="77" rx="9" class="worker"/><text x="821" y="230" class="label">Worker B</text><text x="821" y="252" class="small">Orders + full</text><text x="821" y="272" class="small">lookup copy</text>
+  <path d="M710 104H800M710 131L800 237" class="line"/>
+  <text x="535" y="319" class="label">Copy lookup; keep orders local.</text><text x="535" y="347" class="small">No join-required shuffle of the streamed input.</text>
+</svg>

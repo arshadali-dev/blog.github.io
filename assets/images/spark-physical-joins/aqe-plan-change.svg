@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550" role="img" aria-labelledby="title desc">
+  <title id="title">An illustrative adaptive join-plan decision</title>
+  <desc id="desc">Start with a sort-merge plan. At a completed shuffle-stage boundary, AQE examines runtime sizes. A small enough legal build side can lead to broadcast hash; otherwise keep sort-merge or choose another eligible plan. Completed shuffle writes remain.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6d4695"/></marker>
+    <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#241538}.title{font-size:27px;font-weight:700}.label{font-size:23px}.small{font-size:20px}.box{fill:#eee8fa;stroke:#8462a7;stroke-width:2}.match{fill:#fff6de;stroke:#a87616;stroke-width:2}.line{fill:none;stroke:#6d4695;stroke-width:2.5;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="800" height="550" rx="14" fill="#fcfaff"/>
+  <text x="26" y="40" class="title">AQE: REVISE ELIGIBLE REMAINING WORK</text>
+  <rect x="120" y="67" width="560" height="64" rx="9" class="box"/>
+  <text x="400" y="108" text-anchor="middle" class="label">Initial plan: sort-merge join</text>
+  <path d="M400 139V177" class="line"/>
+  <rect x="120" y="191" width="560" height="96" rx="9" class="box"/>
+  <text x="400" y="227" text-anchor="middle" class="label">Shuffle-stage boundary: inspect runtime sizes</text>
+  <text x="400" y="263" text-anchor="middle" class="small">Is there a small enough, legal build input?</text>
+  <path d="M260 296V337" class="line"/>
+  <path d="M540 296V337" class="line"/>
+  <text x="180" y="326" class="small">Yes</text><text x="564" y="326" class="small">No</text>
+  <rect x="26" y="352" width="354" height="101" rx="9" class="match"/>
+  <text x="203" y="390" text-anchor="middle" class="label">May use broadcast hash</text>
+  <text x="203" y="428" text-anchor="middle" class="small">Avoid remaining sort work.</text>
+  <rect x="420" y="352" width="354" height="101" rx="9" class="box"/>
+  <text x="597" y="390" text-anchor="middle" class="label">Keep sort-merge, or use</text>
+  <text x="597" y="428" text-anchor="middle" class="label">another eligible plan.</text>
+  <text x="26" y="501" class="label">Already completed shuffle writes are not undone.</text>
+  <text x="26" y="533" class="small">One possible decision, not a promise that every join will change.</text>
+</svg>

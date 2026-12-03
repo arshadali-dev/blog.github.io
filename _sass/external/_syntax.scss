@@ -84,6 +84,54 @@ code {
   border-radius: 6px;
 }
 
+@media print {
+  div.highlighter-rouge,
+  div.highlight,
+  pre {
+    background: #fff !important;
+    overflow: visible;
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    font-size: 9pt;
+    line-height: 1.4;
+
+    &.has-line-numbers {
+      padding-left: 1.25em;
+    }
+
+    code {
+      white-space: inherit;
+      overflow-wrap: inherit;
+      word-break: inherit;
+    }
+
+    .line-numbers-col,
+    .code-toolbar {
+      display: none;
+    }
+  }
+
+  div.highlighter-rouge,
+  div.highlight,
+  pre,
+  pre code,
+  pre span {
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  pre code,
+  pre span {
+    background: transparent !important;
+  }
+}
+
 .hll { background-color: #3d3f4b }
 .c { color: #6272a4; font-style: italic } /* Comment */
 .err { color: #ff5555 } /* Error */
