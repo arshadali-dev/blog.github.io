@@ -3,7 +3,7 @@ layout: post
 title: "Inside the Spark Brain: How Spark Plans a Query and Fabric Runs Eligible Operators in Velox"
 date: 2026-12-03
 last_modified_at: 2026-12-07T10:52:19-08:00
-published: false
+published: true
 description: "Explore Spark's Catalyst Optimizer and Fabric's Native Execution Engine, from query plans and Substrait to Velox, native readers, UDFs and complex types."
 excerpt: "Explore Spark's Catalyst Optimizer and Fabric's Native Execution Engine, from query plans and Substrait to Velox, native readers, UDFs and complex types."
 author: Arshad Ali
