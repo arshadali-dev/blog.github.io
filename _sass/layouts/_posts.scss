@@ -2,6 +2,18 @@
   margin-bottom: 0;
 }
 
+.post-content .centered-figure {
+  > a {
+    display: block;
+  }
+
+  img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
 .post-content .system-design-diagram {
   margin: 2rem 0;
 

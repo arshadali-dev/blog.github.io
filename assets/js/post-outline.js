@@ -103,10 +103,10 @@
       while (insertionPoint.parentElement !== content) insertionPoint = insertionPoint.parentElement;
       content.insertBefore(outline, insertionPoint);
     }
-    details.open = desktop.matches;
     scheduleUpdate();
   }
 
+  details.open = false;
   outline.hidden = false;
   layout.closest('article').classList.add('has-post-outline');
   positionOutline();

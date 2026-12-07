@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1358" viewBox="0 0 900 1358" role="img" aria-labelledby="title description">
+  <title id="title">How Fabric integrates native execution into Spark</title>
+  <desc id="description">SQL and DataFrame queries use Catalyst planning. Apache Gluten validates operators, represents eligible work with JVM-side Transformer plan objects, inserts conversions and serializes native regions as Substrait plans. Unsupported work can bypass Velox through the dashed route to standard execution. Supported plans cross JNI as protobuf bytes. Velox executes columnar computation on Spark executors. Native output can feed columnar shuffle or Python and JVM evaluation where required; eligible native work can resume afterward. Spark retains scheduling, shuffle coordination and retries.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10Z" fill="#408365"/>
+    </marker>
+    <marker id="fallback-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10Z" fill="#5277a1"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #173c2c; }
+      .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 2px; fill: #357456; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .step { font-size: 21px; fill: #294d3a; }
+      .body { font-size: 20px; fill: #466454; }
+      .arrow { fill: none; stroke: #408365; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="1356" rx="24" fill="#f5faf7" stroke="#d7e6dd" stroke-width="2"/>
+  <text x="48" y="49" class="eyebrow">MICROSOFT FABRIC &#183; NATIVE EXECUTION</text>
+  <text x="48" y="94" font-size="34" font-weight="700">From Spark plans to Velox execution</text>
+  <text x="48" y="126" class="body">Spark keeps planning and coordinating the application.</text>
+
+  <rect x="76" y="150" width="748" height="58" rx="14" fill="#dcefe3" stroke="#a8cfb7"/>
+  <text x="450" y="187" text-anchor="middle" font-size="25" font-weight="700">SQL / DataFrame</text>
+  <path class="arrow" d="M450 208V226"/>
+
+  <rect x="76" y="236" width="748" height="100" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <text x="110" y="275" class="heading">Catalyst planning</text>
+  <rect x="650" y="250" width="142" height="30" rx="15" fill="#e5f1ea"/>
+  <text x="721" y="270" text-anchor="middle" font-size="14" font-weight="700" fill="#357456">UNCHANGED</text>
+  <text x="110" y="310" font-size="21" fill="#466454">Parse &#8594; Analyze &#8594; Optimize &#8594; Physical plan</text>
+  <path class="arrow" d="M450 336V370"/>
+
+  <rect x="76" y="380" width="748" height="238" rx="14" fill="#e9f5ed" stroke="#8dbb9e" stroke-width="2"/>
+  <text x="110" y="422" class="heading">Apache Gluten</text>
+  <text x="110" y="452" class="body">Spark plugin; Transformer plan objects stay on the JVM</text>
+  <text x="110" y="490" class="step">1   Validate operators, expressions and types</text>
+  <text x="110" y="522" class="step">2   Rewrite eligible operators as Transformer nodes</text>
+  <text x="110" y="554" class="step">3   Insert row / columnar transitions where needed</text>
+  <text x="110" y="586" class="step">4   Serialize native regions as Substrait plans</text>
+
+  <path d="M824 490H855V1116H826" fill="none" stroke="#5277a1" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#fallback-arrow)"/>
+
+  <path class="arrow" d="M450 618V700"/>
+  <rect x="215" y="641" width="470" height="42" rx="21" fill="#fff3db" stroke="#d7b678"/>
+  <text x="450" y="669" text-anchor="middle" font-size="21" fill="#795820">JNI &#183; Substrait protobuf bytes</text>
+
+  <rect x="76" y="710" width="748" height="258" rx="14" fill="#def0e5" stroke="#8dbb9e" stroke-width="2"/>
+  <text x="110" y="752" class="heading">Velox (C++)</text>
+  <rect x="640" y="728" width="152" height="32" rx="16" fill="#c6e4d1"/>
+  <text x="716" y="749" text-anchor="middle" font-size="14" font-weight="700">ON EXECUTORS</text>
+  <text x="110" y="794" class="step">1   Convert Substrait into a Velox PlanNode tree</text>
+  <text x="110" y="830" class="step">2   Build native task / thread / operator pipelines</text>
+  <text x="110" y="866" class="step">3   Read Parquet, Delta, CSV and JSON natively</text>
+  <text x="110" y="902" class="step">4   Execute vectorized operations on columnar batches</text>
+  <text x="139" y="937" class="body">Includes arrays, maps and structs</text>
+
+  <path class="arrow" d="M450 968V1002H253V1040"/>
+  <path class="arrow" d="M450 1002H647V1040"/>
+  <text x="253" y="992" text-anchor="middle" class="body">Columnar batches</text>
+  <text x="647" y="992" text-anchor="middle" class="body">When required</text>
+
+  <rect x="76" y="1050" width="354" height="132" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <text x="253" y="1091" text-anchor="middle" font-size="24" font-weight="700">Columnar shuffle</text>
+  <text x="253" y="1125" text-anchor="middle" font-size="23" font-weight="700">or output</text>
+  <text x="253" y="1158" text-anchor="middle" font-size="18" fill="#466454">Keep supported work columnar</text>
+
+  <rect x="470" y="1050" width="354" height="132" rx="14" fill="#edf3fb" stroke="#aabed9" stroke-width="2"/>
+  <text x="647" y="1091" text-anchor="middle" font-size="23" font-weight="700" fill="#284c72">Python / JVM evaluation</text>
+  <text x="647" y="1125" text-anchor="middle" font-size="20" fill="#3f5d7c">User code; conversions as needed</text>
+  <text x="647" y="1158" text-anchor="middle" font-size="18" fill="#3f5d7c">Supported native work can resume</text>
+  <text x="450" y="1215" text-anchor="middle" font-size="19" style="fill: #3f5d7c">Dashed route: unsupported work can bypass Velox.</text>
+
+  <rect x="76" y="1240" width="748" height="86" rx="14" fill="#173f2d"/>
+  <text x="450" y="1277" text-anchor="middle" font-size="21" font-weight="600" style="fill: white">Spark owns scheduling, shuffle coordination and retries.</text>
+  <text x="450" y="1308" text-anchor="middle" font-size="19" style="fill: #d6efdf">Native and JVM paths stay in the same Spark application.</text>
+</svg>

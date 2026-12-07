@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1160" viewBox="0 0 900 1160" role="img" aria-labelledby="title description">
+  <title id="title">The four phases of Spark query planning</title>
+  <desc id="description">SQL, DataFrame and Dataset queries share the same planning framework. Parser or API calls build an unresolved logical plan. The analyzer and catalog resolve names and types. The optimizer simplifies the logical plan. The planner and preparation rules select physical operators. The standard JVM path uses whole-stage code generation where supported and runs tasks on executors.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L10 5 0 10Z" fill="#408365"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #173c2c; }
+      .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 2px; fill: #357456; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .body { font-size: 21px; fill: #466454; }
+      .connector { font-size: 20px; fill: #466454; }
+      .number { font-size: 20px; font-weight: 700; fill: white; text-anchor: middle; }
+      .arrow { fill: none; stroke: #408365; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="898" height="1158" rx="24" fill="#f5faf7" stroke="#d7e6dd" stroke-width="2"/>
+  <text x="48" y="49" class="eyebrow">SPARK QUERY PLANNING</text>
+  <text x="48" y="94" font-size="34" font-weight="700">From query to physical execution</text>
+  <text x="48" y="126" font-size="20" fill="#466454">One planning framework, regardless of the query API.</text>
+
+  <rect x="76" y="150" width="748" height="64" rx="14" fill="#dcefe3" stroke="#a8cfb7"/>
+  <text x="450" y="191" text-anchor="middle" font-size="25" font-weight="700">SQL / DataFrame / Dataset</text>
+  <path class="arrow" d="M450 214V244"/>
+  <text x="478" y="238" class="connector">Parser / API calls</text>
+
+  <rect x="76" y="254" width="748" height="108" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <circle cx="116" cy="290" r="20" fill="#357456"/>
+  <text x="116" y="297" class="number">1</text>
+  <text x="152" y="291" class="heading">Unresolved logical plan</text>
+  <text x="152" y="326" class="body">Build the query tree; names are not yet resolved.</text>
+  <path class="arrow" d="M450 362V414"/>
+  <text x="478" y="394" class="connector">Analyzer + catalog</text>
+
+  <rect x="76" y="424" width="748" height="108" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <circle cx="116" cy="460" r="20" fill="#357456"/>
+  <text x="116" y="467" class="number">2</text>
+  <text x="152" y="461" class="heading">Analyzed (resolved) logical plan</text>
+  <text x="152" y="496" class="body">Resolve tables, columns, types and functions.</text>
+  <path class="arrow" d="M450 532V586"/>
+  <text x="478" y="566" class="connector">Optimizer: rules + cost estimates</text>
+
+  <rect x="76" y="596" width="748" height="108" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <circle cx="116" cy="632" r="20" fill="#357456"/>
+  <text x="116" y="639" class="number">3</text>
+  <text x="152" y="633" class="heading">Optimized logical plan</text>
+  <text x="152" y="668" class="body">Push predicates, prune columns and fold constants.</text>
+  <path class="arrow" d="M450 704V758"/>
+  <text x="478" y="738" class="connector">Planner + preparation rules</text>
+
+  <rect x="76" y="768" width="748" height="132" rx="14" fill="white" stroke="#b8d5c3" stroke-width="2"/>
+  <circle cx="116" cy="804" r="20" fill="#357456"/>
+  <text x="116" y="811" class="number">4</text>
+  <text x="152" y="805" class="heading">Physical plan (SparkPlan)</text>
+  <text x="152" y="840" class="body">Choose operators, exchanges and required ordering.</text>
+  <text x="152" y="872" font-size="18" fill="#466454">FileScan &#183; HashAggregate &#183; BroadcastHashJoin &#183; Exchange</text>
+  <path class="arrow" d="M450 900V964"/>
+  <text x="478" y="938" class="connector">Codegen where supported</text>
+
+  <rect x="76" y="974" width="748" height="104" rx="14" fill="#173f2d"/>
+  <text x="450" y="1015" text-anchor="middle" font-size="26" font-weight="700" style="fill: white">Standard JVM execution</text>
+  <text x="450" y="1051" text-anchor="middle" font-size="21" style="fill: #d6efdf">Generated and standard operators run in executor tasks.</text>
+  <text x="450" y="1125" text-anchor="middle" font-size="19" fill="#466454">An action requests execution; planning is shared with the native path.</text>
+</svg>

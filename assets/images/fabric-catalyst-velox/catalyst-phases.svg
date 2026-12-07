@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="590" viewBox="0 0 640 590" role="img" aria-labelledby="title desc">
+  <title id="title">From query to execution</title>
+  <desc id="desc">Spark SQL and DataFrame queries share the same planning framework. Spark builds the logical plan, checks names and types, simplifies the work and chooses physical operators. NEE offloads supported operators while Spark coordinates JVM and Velox execution.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#32634e"/></marker>
+  </defs>
+  <rect width="640" height="590" rx="18" fill="#f3f8f5"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#173c2c">
+    <text x="320" y="40" font-size="27" font-weight="700">From query to execution</text>
+    <g fill="#e1efe6" stroke="#709981" stroke-width="2">
+      <rect x="34" y="60" width="572" height="82" rx="12"/>
+      <rect x="34" y="170" width="572" height="82" rx="12"/>
+      <rect x="34" y="280" width="572" height="82" rx="12"/>
+      <rect x="34" y="390" width="572" height="82" rx="12"/>
+      <rect x="34" y="500" width="572" height="66" rx="12" fill="#194531"/>
+    </g>
+    <g font-size="23" font-weight="700">
+      <text x="320" y="91">1. Describe the calculation</text>
+      <text x="320" y="201">2. Check names and types</text>
+      <text x="320" y="311">3. Simplify the work</text>
+      <text x="320" y="421">4. Choose how to run it</text>
+      <text x="320" y="527" fill="#fff">NEE offloads supported operators</text>
+    </g>
+    <g font-size="18">
+      <text x="320" y="123">Spark SQL and DataFrame API use the same framework</text>
+      <text x="320" y="233">Resolve tables, columns and expressions</text>
+      <text x="320" y="343">Fold constants, remove unused columns, move filters</text>
+      <text x="320" y="453">Select operators and required data movement</text>
+      <text x="320" y="552" fill="#e5f7ea">Spark coordinates JVM and Velox execution</text>
+    </g>
+    <g fill="none" stroke="#32634e" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M320 143v23"/><path d="M320 253v23"/><path d="M320 363v23"/><path d="M320 473v23"/>
+    </g>
+  </g>
+</svg>
