@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">An array can stay columnar</title>
+  <desc id="desc">Row zero has tags sale and web. Row one has tag store. Offsets zero and two, and sizes two and one, point into one child vector containing sale, web and store.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8Z" fill="#32634e"/></marker></defs>
+  <rect width="640" height="360" rx="18" fill="#f3f8f5"/>
+  <g font-family="Segoe UI, sans-serif" text-anchor="middle" fill="#173c2c">
+    <text x="320" y="43" font-size="28" font-weight="700">An array can stay columnar</text>
+    <g fill="#e1efe6" stroke="#709981" stroke-width="2">
+      <rect x="30" y="70" width="580" height="92" rx="12"/>
+      <rect x="30" y="187" width="275" height="69" rx="12"/>
+      <rect x="335" y="187" width="275" height="69" rx="12"/>
+      <rect x="30" y="288" width="580" height="49" rx="12" fill="#194531"/>
+    </g>
+    <g font-size="23">
+      <text x="320" y="105" font-weight="700">tags: array of strings</text>
+      <text x="320" y="138">Row 0: [sale, web]     Row 1: [store]</text>
+      <text x="167" y="215">Offsets: [0, 2]</text><text x="167" y="242" font-size="17">where each row starts</text>
+      <text x="472" y="215">Sizes: [2, 1]</text><text x="472" y="242" font-size="17">how many elements it has</text>
+      <text x="320" y="320" fill="#fff">Child values: [sale, web, store]</text>
+    </g>
+    <g fill="none" stroke="#32634e" stroke-width="3" marker-end="url(#arrow)">
+      <path d="M167 163v20"/><path d="M472 163v20"/><path d="M167 257v27"/><path d="M472 257v27"/>
+    </g>
+  </g>
+</svg>

@@ -236,12 +236,6 @@ A useful results table has columns for **implementation, runtime build, NEE sett
 
 **NEE coverage is not the same as Spark support.** We don't currently accelerate Structured Streaming or JSON/XML file scans through NEE. Those workloads can still run on the regular Spark engine in Runtime 2.0. Reading a JSON file and operating on an already-typed struct are also different questions.
 
-<div class="note-callout" markdown="1">
-<div class="note-title">ANSI mode in Runtime 2.0</div>
-
-We support ANSI mode with NEE on Runtime 2.0; on Runtime 1.3, ANSI mode triggers fallback. Keep the error semantics your pipeline requires and test them during migration rather than disabling ANSI mode to chase a performance gain. The [runtime-specific limitations](https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview#limitations) clarify this distinction; the UDF support page still carries a broader ANSI limitation.
-</div>
-
 ## The takeaway: keep useful Python, reduce avoidable overhead
 
 With this capability, we're making custom Python a more practical part of performance-sensitive Spark pipelines. You can keep useful Python logic and evaluate a better execution path before committing to a rewrite.

@@ -60,7 +60,9 @@ build, so it remains visible without JavaScript.
 Posts automatically show an **On this page** outline when they contain at least
 two H2/H3 headings. Existing heading anchors stay unchanged. On wide screens the
 outline sticks beside the article and highlights the current section; on smaller
-screens it is a collapsible list before the first section. A circled plus icon
+screens it is a collapsible list before the first section. The outline starts
+collapsed on every page, across all three categories and at every screen size.
+Readers can expand it, and resizing preserves their choice. A circled plus icon
 before **On this page** indicates expand; a circled minus indicates collapse,
 using the site's existing Font Awesome icons. The article text stays aligned
 with the top image, with the desktop outline in the right margin. It is omitted from
@@ -123,6 +125,9 @@ Stop the preview with **Ctrl+C** in its terminal.
 
 Do not use a static HTTP server against `_site` to preview source edits:
 it only serves the last generated build and cannot pick up new posts.
+
+For centered body diagrams, use `<figure class="centered-figure">`. Its images
+stay responsive and centered within the article; captions remain left-aligned.
 
 When checking print/PDF output, verify long code lines as well as paragraphs.
 Print styles wrap code, hide its copy/line-number controls, and allow long blocks
