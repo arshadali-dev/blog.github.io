@@ -2,7 +2,7 @@
 layout: post
 title: "Inside the Spark Brain: How Spark Plans a Query and Fabric Runs Eligible Operators in Velox"
 date: 2026-12-03
-last_modified_at: 2026-12-07T10:52:19-08:00
+last_modified_at: 2026-12-08T15:41:56-08:00
 published: true
 description: "Explore Spark's Catalyst Optimizer and Fabric's Native Execution Engine, from query plans and Substrait to Velox, native readers, UDFs and complex types."
 excerpt: "Explore Spark's Catalyst Optimizer and Fabric's Native Execution Engine, from query plans and Substrait to Velox, native readers, UDFs and complex types."
@@ -73,15 +73,15 @@ and standard execution paths.
 
 Catalyst is Spark SQL's extensible query optimization framework, written in Scala. Every
 DataFrame, Dataset or SQL query, whether it comes from PySpark, Scala, R or SQL, gets turned
-into the same internal representation: a **tree of plan nodes**. Catalyst then rewrites that
-tree over and over using **rules** until it reaches an efficient executable form.
+into the same internal representation: a **tree of plan nodes**. Catalyst then applies
+**rules** to rewrite that tree as part of producing an optimized executable plan.
 
 Two ideas sit at the center of Catalyst:
 
 | Concept | What it means |
 |---|---|
 | **Trees** | Queries are immutable trees of nodes (for example `Filter`, `Project`, `Join`, `Aggregate`). Expressions such as `col("a") + 1` are trees too. |
-| **Rules** | Functions that pattern-match on a tree and return a transformed tree. Rules are grouped into **batches** and run until the tree stops changing (a *fixed point*) or an iteration limit is hit. |
+| **Rules** | Functions that pattern-match on a tree and return a transformed tree. Rules are grouped into **batches**. Some batches run once; others repeat until the tree stops changing (a *fixed point*) or an iteration limit is hit. |
 
 Equivalent built-in DataFrame expressions and Spark SQL use the **same Catalyst-based
 planning and optimization framework**. Choosing the PySpark DataFrame API does not, by
@@ -155,11 +155,21 @@ batches. The ones that matter most day to day:
 | **Null propagation / filter inference** (`InferFiltersFromConstraints`) | Derives new predicates, such as `isnotnull(customer_id)` on both join sides | Fewer rows reach the join |
 | **Subquery rewrites** | Turns correlated subqueries into joins | Avoids per-row execution |
 
-**Cost-Based Optimization (CBO)**, when enabled and when table/column statistics exist (`ANALYZE
-TABLE ... COMPUTE STATISTICS`), adds:
+**Cost-Based Optimization (CBO)** uses available table and column statistics to improve
+estimates and, with the relevant optimizer settings enabled, supports:
 
 - **Join reordering** for multi-way joins
 - Better **build-side selection** and size estimates
+
+Statistics collection has distinct levels:
+
+- `ANALYZE TABLE ... COMPUTE STATISTICS` collects **row count and size in bytes**.
+- Adding `NOSCAN` collects **size only**, without scanning the table for a row count.
+- Use `COMPUTE STATISTICS FOR COLUMNS col1, col2` or `COMPUTE STATISTICS FOR ALL COLUMNS`
+  to collect **column statistics as well as table statistics**.
+
+See the [Spark `ANALYZE TABLE` reference](https://spark.apache.org/docs/4.1.0/sql-ref-syntax-aux-analyze-table.html).
+Collecting statistics does not, by itself, enable every CBO feature.
 
 ### 1.6 Phase 4: Physical Planning → Physical Plan
 
@@ -456,8 +466,14 @@ repeated runs on representative data with comparable cache state and compute res
 | Give CSV/JSON reads an **explicit schema** | Relying on schema inference for large or frequent reads |
 | Keep **nested data nested** and use array/map/struct functions | Flattening just for performance, or very deep nesting |
 | Keep filters **simple and type-matched** so they can be pushed to the scan | Comparing date columns with strings, or wrapping filter columns in UDFs (blocks pushdown) |
-| Let Catalyst prune columns (select what you need early) | `select("*")` on wide tables followed by late projection |
+| Select only the columns the result needs; check Catalyst's column pruning in the plan | Materializing or passing unnecessary columns through an opaque processing boundary |
 | Check `explain()`, the Gluten tab and Advisor alerts after changes | Assuming "NEE on" means "everything is native" |
+
+Within one optimizable lazy query, `select("*")` followed by a narrower projection can
+produce the same optimized plan as selecting those columns immediately. Earlier selection
+matters when a boundary would otherwise force unnecessary columns to be processed, such as
+writing a wide intermediate result or passing a whole row into an opaque UDF. Assigning a
+DataFrame to a variable is not such a boundary.
 
 ### 3.4 Where the NEE helps most, and least
 {: id="53-where-the-nee-helps-most-and-least"}
@@ -710,9 +726,18 @@ Microsoft reports up to **2.35× faster end-to-end TPC-DS** with complex types. 
 support also helps with:
 
 - **Z-ORDER:** nested columns can take part in optimized data layout
-- **Liquid clustering:** complex-type columns can be clustered without flattening
+- **Liquid clustering:** eligible complex-type columns can be clustering keys without
+  flattening, starting in Runtime 2.0 with
+  `spark.microsoft.delta.clusteredTable.complexTypes.enabled` enabled
 - **Semi-structured analytics:** JSON payloads and event streams stay nested and natural to query
 - **Telemetry and IoT:** hierarchical structure is kept
+
+Complex-type **clustering keys** have additional restrictions: a struct's leaf fields must
+all be eligible types, an array's element type must be eligible, and a map's key and value
+types must be both orderable and eligible. `BinaryType`, `BooleanType` and `NullType` are
+not eligible clustering-key types. See [liquid clustering supported column types](https://learn.microsoft.com/en-us/fabric/data-engineering/liquid-clustering#supported-column-types).
+These clustering requirements are separate from NEE's ability to query nested data; the
+clustering switch is not required for ordinary array, map or struct queries.
 
 **Limitation:** very deeply nested types (for example arrays of maps of structs) may still fall
 back to the JVM for certain operations.
@@ -731,12 +756,23 @@ back to the JVM for certain operations.
 
 **Runtime 1.3 behavior differences.** On Runtime 1.3 there are known differences between native
 and JVM results for decimal-to-float casts, `round()`, duplicate-key checks in `map()`, element
-order in `collect_list()` with `DISTRIBUTE BY`/`SORT BY`, and timezone handling. These are fixed
-in Runtime 2.0. If exact parity matters, use Runtime 2.0.
+order in `collect_list()` with `DISTRIBUTE BY`/`SORT BY`, and timezone handling. These documented
+native/JVM discrepancies are fixed in Runtime 2.0; use it for the compatibility fixes.
 
-**Networking.** If Spark reaches storage through managed private endpoints, the NEE needs
-**separate** endpoints for Blob (`blob.core.windows.net`) and DFS (`dfs.core.windows.net`), even
-for the same storage account.
+**Collection ordering still needs an explicit rule.** Runtime 2.0's compatibility fixes do
+not make `collect_list()` ordering deterministic. [Spark documents nondeterministic element
+ordering after shuffles](https://spark.apache.org/docs/4.1.0/api/python/reference/pyspark.sql/api/pyspark.sql.functions.collect_list.html).
+If order matters, explicitly sort the collected array: for value order, use
+`sort_array(collect_list(...))`. For chronological or another business-defined order,
+collect the ordering keys alongside each value in a struct, sort the array by those keys
+with a deterministic tie-breaker, then extract the values. Sorting input rows before
+aggregation is not a general guarantee of the final array order.
+
+**Networking.** NEE currently does **not support storage access through managed private
+endpoints** on either Runtime 1.3 or Runtime 2.0. Use the **standard Spark JVM engine** for
+workloads requiring this access; do not rely on automatic operator fallback to resolve the
+networking limitation. Creating separate Blob and DFS endpoints does not make this a
+supported NEE configuration. See the [NEE limitations](https://learn.microsoft.com/en-us/fabric/data-engineering/native-execution-engine-overview#existing-limitations).
 
 ---
 
