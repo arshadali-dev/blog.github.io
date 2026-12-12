@@ -350,6 +350,14 @@ these features belong to the site layout, not the article body.
 - Integrate diagrams with the existing `.system-design-diagram` figure class,
   even for non-system-design PM topics; it provides responsive and print styles.
   Do not create a new CSS component just for another article.
+- Center every inline image horizontally within the article's content frame.
+  Center its visible description/caption beneath it using `<figcaption>`.
+- Leave at least one rendered text line of vertical space after the caption
+  before the next paragraph or section. Keep the image and caption together.
+  Reuse the shared figure styles; do not rely on blank Markdown lines or add
+  per-post alignment styles.
+- Verify image centering, caption centering, and the post-caption gap on desktop
+  and mobile, in both light and dark themes.
 
 ```html
 <figure class="system-design-diagram">

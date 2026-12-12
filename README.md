@@ -126,12 +126,15 @@ Stop the preview with **Ctrl+C** in its terminal.
 Do not use a static HTTP server against `_site` to preview source edits:
 it only serves the last generated build and cannot pick up new posts.
 
-For centered body diagrams, use `<figure class="centered-figure">`. Its images
-stay responsive and centered within the article; captions remain left-aligned.
+For centered body diagrams, use `<figure class="centered-figure">` with a
+`<figcaption>`. Images and captions are centered within the article, with at
+least one text line of space before subsequent content. The
+`system-design-diagram` figure class follows the same alignment and spacing.
 
 When checking print/PDF output, verify long code lines as well as paragraphs.
-Print styles wrap code, hide its copy/line-number controls, and allow long blocks
-to continue across pages; screen previews retain horizontal code scrolling.
+Print styles wrap code, hide its copy/line-number controls and article share
+links, and allow long blocks to continue across pages; screen previews retain
+horizontal code scrolling.
 
 ## Build and deployment safeguards
 
