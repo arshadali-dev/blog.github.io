@@ -2,7 +2,11 @@
   margin-bottom: 0;
 }
 
-.post-content .centered-figure {
+.post-content .centered-figure,
+.post-content .system-design-diagram {
+  margin: 2rem 0 2em;
+  text-align: center;
+
   > a {
     display: block;
   }
@@ -12,11 +16,14 @@
     height: auto;
     margin: 0 auto;
   }
+
+  figcaption {
+    margin-top: 0.6rem;
+    line-height: 1.5;
+  }
 }
 
 .post-content .system-design-diagram {
-  margin: 2rem 0;
-
   a,
   img {
     display: block;
@@ -28,9 +35,7 @@
   }
 
   figcaption {
-    margin-top: 0.6rem;
     font-size: 0.9em;
-    line-height: 1.5;
   }
 }
 

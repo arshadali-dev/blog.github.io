@@ -341,6 +341,18 @@ is not a requirement for every visual. Include descriptive alt text, readable
 labels, and a caption with the relevant takeaway or limitation. Use the existing
 site figure styling and ensure diagrams remain readable in both themes.
 
+### Inline Image Alignment and Caption Spacing
+
+- Center every inline image horizontally within the article's content frame.
+- Center its visible description/caption beneath the image, using `<figcaption>`.
+- Use `<figure class="centered-figure">` with an image (optionally linked to
+  the full-size asset) and a `<figcaption>`. Reuse the shared figure styles;
+  do not rely on blank Markdown lines or add per-post alignment styles.
+- Leave at least one rendered text line of vertical space after the caption
+  before the next paragraph or section. Keep the image and caption together.
+- Verify image centering, caption centering, and the post-caption gap on desktop
+  and mobile, in both light and dark themes.
+
 ## Jekyll and Shared Navigation
 
 Follow the [post organization rules](../../../README.md#post-organization).
