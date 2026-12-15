@@ -3,8 +3,8 @@ layout: post
 title: "Local PySpark, Remote Fabric: Introducing Fabric Spark Livy Connect"
 date: 2026-12-14
 published: true
-description: "Run Spark SQL and batch DataFrame queries on Microsoft Fabric from a local Python app. Learn how the community Livy connector works, try a read-only query, and choose a session mode."
-excerpt: "Run Spark SQL and batch DataFrame queries on Microsoft Fabric from a local Python app. Learn how the community Livy connector works, try a read-only query, and choose a session mode."
+description: "Run Spark SQL and batch DataFrame workloads on Microsoft Fabric from your local Python app. Explore a Spark Connect-like experience for querying, transforming, and writing data with familiar PySpark APIs."
+excerpt: "Run Spark SQL and batch DataFrame workloads on Microsoft Fabric from your local Python app. Explore a Spark Connect-like experience for querying, transforming, and writing data with familiar PySpark APIs."
 author: Arshad Ali
 categories: [Microsoft-Fabric]
 tags: [microsoft-fabric, apache-spark, data-engineering]
