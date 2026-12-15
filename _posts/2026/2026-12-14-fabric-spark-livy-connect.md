@@ -29,9 +29,11 @@ Spark cluster nor a Java installation.
 
 **This is my personal community project, not a Microsoft release or a
 Microsoft-supported connector.** This walkthrough covers the
-[1.0.1.dev1 preview](https://github.com/arshadali-dev/fabric-spark-livy-connect/tree/bc3b29f844935a58972e3e4abb6c0e0744308298).
-It targets Fabric Runtime 2.0 (Spark 4.1) and a documented subset of SQL and batch
-DataFrame operations.
+[preview](https://github.com/arshadali-dev/fabric-spark-livy-connect).
+It supports a documented subset of SQL and batch DataFrame operations. Use a
+Fabric runtime supported by your connector release; the
+[installation guide](https://github.com/arshadali-dev/fabric-spark-livy-connect/blob/main/docs/installation.md)
+maintains the current Python, Spark client, and Fabric runtime requirements.
 
 ## Keep your Spark logic; change how you connect
 
@@ -88,7 +90,7 @@ You don't point it at a Fabric-hosted Spark Connect endpoint.
 </figure>
 
 The connector starts and manages the authenticated local bridge. That bridge accepts
-plans from the pinned `pyspark-client==4.1.1`, checks whether it can translate them,
+plans from the connector's compatible OSS PySpark Connect client, checks whether it can translate them,
 and compiles supported plans into ordinary PySpark for a Fabric Livy session. By
 default it talks to Livy through the **Microsoft Fabric Livy SDK**. There's no bridge to deploy in your
 tenant. Your Fabric identity still needs permission to run the work and access the data.
@@ -177,7 +179,8 @@ serialized Arrow bytes) from **typed results** (10,000 rows and 1,000,000 bytes)
 Whichever limit you reach first matters. A few rows containing long strings can hit
 the byte bound. A typed collection that exceeds its limit fails rather than silently
 returning a partial dataset. Usually the right fix is to aggregate remotely or
-write a large output to a table rather than collect it locally.
+write a large output to a table rather than collect it locally. Defaults may change
+between releases; check the configuration guide below for your connector release.
 
 **These are configurable per-session safeguards, not fixed Fabric service limits.**
 Pass `max_local_rows` and `max_local_bytes` to `FabricSparkSession` to adjust local
@@ -316,6 +319,6 @@ contributions. It remains a personal community project with best-effort maintena
 not a Microsoft-supported connector.
 
 For a slide-by-slide visual recap of the code, architecture, and session choices,
-see the [nine-slide project presentation](https://github.com/arshadali-dev/fabric-spark-livy-connect/blob/main/presentations/fabric-spark-livy-connect/Fabric-Spark-Livy-Connect.pdf).
+see the [project presentation](https://github.com/arshadali-dev/fabric-spark-livy-connect/blob/main/presentations/fabric-spark-livy-connect/Fabric-Spark-Livy-Connect.pdf).
 
 > *Note: This blog post was written with assistance from AI*
