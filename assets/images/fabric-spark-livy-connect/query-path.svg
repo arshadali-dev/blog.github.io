@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="744" viewBox="0 0 600 744" role="img" aria-labelledby="title description">
+  <title id="title">Familiar Spark code, existing Fabric execution</title>
+  <desc id="description">On your machine, write SQL and batch DataFrames using the real OSS Spark Connect client. Its plan travels over local gRPC to a bridge that validates and translates supported plans. The Fabric Livy SDK sends statements over HTTPS to existing Fabric Livy APIs. A Fabric Spark session processes data in the lakehouse and OneLake. Bounded results return through Livy and the local bridge to your app. There is no separate Spark Connect server to deploy.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="#28714e"/></marker>
+  </defs>
+  <style>
+    text{font-family:"Segoe UI",Arial,sans-serif;fill:#173c29}
+    .title{font-size:27px;font-weight:700}
+    .zone{font-size:18px;font-weight:700;letter-spacing:1px}
+    .heading{font-size:24px;font-weight:700}
+    .body{font-size:21px}
+    .link{font-size:18px;fill:#426352}
+    .number{font-size:21px;font-weight:700;fill:white;text-anchor:middle}
+    .flow{stroke:#28714e;stroke-width:2;fill:none;marker-end:url(#arrow)}
+  </style>
+  <rect x="1" y="1" width="598" height="742" rx="18" fill="#f7fbf8" stroke="#bfd8ca"/>
+  <text x="24" y="39" class="title">Familiar Spark. Fabric execution.</text>
+  <rect x="18" y="61" width="564" height="302" rx="13" fill="#e1f3e9"/>
+  <text x="35" y="90" class="zone">YOUR MACHINE</text>
+
+  <rect x="35" y="106" width="530" height="99" rx="10" fill="white" stroke="#92b9a2"/>
+  <circle cx="65" cy="135" r="16" fill="#28714e"/>
+  <text x="65" y="142" class="number">1</text>
+  <text x="93" y="143" class="heading">Write familiar PySpark</text>
+  <text x="93" y="170" class="body">SQL + batch DataFrames in your IDE</text>
+  <text x="93" y="195" class="link">OSS Spark Connect client builds the plan.</text>
+  <path d="M65 208V247" class="flow"/>
+  <text x="93" y="234" class="link">Plan sent over local gRPC</text>
+
+  <rect x="35" y="257" width="530" height="88" rx="10" fill="white" stroke="#92b9a2"/>
+  <circle cx="65" cy="285" r="16" fill="#28714e"/>
+  <text x="65" y="292" class="number">2</text>
+  <text x="93" y="293" class="heading">Local bridge + Fabric Livy SDK</text>
+  <text x="93" y="324" class="body">Translate supported plans into PySpark.</text>
+  <path d="M65 348V406" class="flow"/>
+  <text x="93" y="396" class="link">PySpark statements sent over HTTPS</text>
+
+  <rect x="18" y="418" width="564" height="231" rx="13" fill="#e6eff5"/>
+  <text x="35" y="447" class="zone">EXISTING MICROSOFT FABRIC</text>
+  <rect x="35" y="462" width="530" height="61" rx="10" fill="white" stroke="#9ab4c4"/>
+  <circle cx="65" cy="492" r="16" fill="#28714e"/>
+  <text x="65" y="499" class="number">3</text>
+  <text x="93" y="500" class="heading">Livy REST API receives the work</text>
+  <path d="M65 525V550" class="flow"/>
+
+  <rect x="35" y="560" width="530" height="71" rx="10" fill="white" stroke="#9ab4c4"/>
+  <circle cx="65" cy="586" r="16" fill="#28714e"/>
+  <text x="65" y="593" class="number">4</text>
+  <text x="93" y="594" class="heading">Spark processes the data</text>
+  <text x="93" y="619" class="body">Lakehouse data stays in OneLake.</text>
+
+  <rect x="18" y="668" width="564" height="58" rx="10" fill="#153e2c"/>
+  <text x="300" y="692" text-anchor="middle" font-size="20" style="fill:white">Bounded results return to your app</text>
+  <text x="300" y="715" text-anchor="middle" font-size="18" style="fill:#abe88e">through Livy and the local bridge.</text>
+</svg>
